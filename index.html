@@ -44,14 +44,12 @@ a{color:inherit;text-decoration:none}
   radial-gradient(120% 70% at 30% 62%,#ff9a4a 0%,#b8452f 28%,#2a1424 58%,#03060d 100%)}
 #fx{position:fixed;inset:0;width:100vw;height:100lvh;z-index:2;pointer-events:none}
 .fg{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:1;pointer-events:none;will-change:transform,opacity;overflow:hidden}
+.fgstage{position:absolute;left:0;top:0;will-change:transform}
+#sceneImg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lglow{position:absolute;left:47.42%;top:32.4%;width:16%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(closest-side,rgba(255,226,160,.9),rgba(255,190,100,.35) 22%,rgba(255,160,70,.12) 50%,transparent)}
+.fg{position:fixed;left:0;top:0;width:100vw;height:100lvh;z-index:1;pointer-events:none;will-change:transform,opacity;overflow:hidden}
 .fgstage{position:absolute;left:0;top:0;will-change:transform;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 14%,#000 31%);mask-image:linear-gradient(to bottom,transparent 0,transparent 14%,#000 31%)}
-#bowImg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#rope{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#sailorImg{position:absolute;left:0;top:0;display:block;transform-origin:50% 100%;will-change:transform,filter}
-.lamp{position:absolute;width:1.1%;transform-origin:50% 0;left:69.4%;top:55.2%}
-.lamp .lh{display:block;width:8%;height:.9vh;margin:0 auto;background:#03060c}
-.lamp .lb{display:block;width:100%;aspect-ratio:.62;border-radius:22% 22% 14% 14%;background:radial-gradient(60% 55% at 50% 55%,#fff1cc,#f3b75e 55%,#3a2510 100%);box-shadow:0 0 0 2px #03060c inset}
-.lamp .lg{position:absolute;left:50%;top:65%;width:900%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,120,.55),rgba(255,170,80,.18) 45%,transparent);pointer-events:none}
 #head{transform-origin:50% 100%}
 .nogl #sea{background:radial-gradient(60% 40% at 50% 30%,rgba(243,211,154,.25),transparent 60%),linear-gradient(#03060d,#071327 70%,#03060d)}
 
@@ -87,6 +85,7 @@ a{color:inherit;text-decoration:none}
 .l-low{top:auto;bottom:18vh}
 .l-high{top:15vh}
 .l-pol{top:60vh}
+@media (min-width:900px){.line{padding-left:24vw;padding-right:2vw}.hero h1{font-size:clamp(64px,10.5vw,170px)}}
 .l-mid{top:31vh}
 
 /* ===== 4막: 네 개의 별 ===== */
@@ -150,11 +149,9 @@ footer{position:relative;z-index:5;background:#010207;border-top:1px solid rgba(
 <canvas id="sea" aria-hidden="true"></canvas>
 <div class="fg" id="fg" aria-hidden="true">
   <div class="fgstage" id="fgStage">
-    <img id="bowImg" src="img/scene/bow.webp" alt="" decoding="async">
-    <div class="lamp" id="lamp"><i class="lg"></i><i class="lh"></i><i class="lb"></i></div>
+    <img id="sceneImg" src="img/scene/bow-lantern.webp" alt="" decoding="async">
+    <i class="lglow" id="lglow"></i>
   </div>
-  <svg id="rope" aria-hidden="true"><defs><linearGradient id="ropeG" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop offset="0" stop-color="#03060c" stop-opacity="0"/><stop offset="1" stop-color="#03060c"/></linearGradient></defs><line id="ropeL" stroke="url(#ropeG)" stroke-width="3" stroke-linecap="round"/></svg>
-  <img id="sailorImg" src="img/scene/sailor.webp" alt="" decoding="async">
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <svg id="const" aria-hidden="true"></svg>
@@ -176,7 +173,7 @@ footer{position:relative;z-index:5;background:#010207;border-top:1px solid rgba(
 </section>
 
 <section id="temple" aria-labelledby="th">
-  <h2 id="th">함께 항해할 곳</h2>
+  <h2 id="th">함께 나아갈 곳</h2>
   <ul class="stars" id="grid"></ul>
 </section>
 </main>
@@ -433,8 +430,7 @@ function drawConst(t){
     h+=`<circle cx="${pp.x+(x-pp.x)*k}" cy="${pp.y+(y-pp.y)*k}" r="${2.2*k}" fill="rgba(${c.dataset.rgb},.95)"/>`;});
   cons.innerHTML=h;
 }
-const fgEl=document.getElementById("fg"),fgStage=document.getElementById("fgStage"),sailor=document.getElementById("sailorImg"),
-  lamp=document.getElementById("lamp"),ropeL=document.getElementById("ropeL"),ropeG=document.getElementById("ropeG");
+const fgEl=document.getElementById("fg"),fgStage=document.getElementById("fgStage"),sceneImg=document.getElementById("sceneImg"),lglow=document.getElementById("lglow");
 let bow=null,rimKey="";
 function polarisXY(){const y=(Math.tan(.5547-S.pitch)*S.zoom/1.4);return{x:W/2,y:H*(.5-y)};}
 const cons=document.getElementById("const");let consP=0;
@@ -444,33 +440,21 @@ function placeFG(t){
   const p0=.07, shift=H*(Math.tan(S.pitch)-Math.tan(p0))*S.zoom/1.4;
   const heave=RM?0:Math.sin(t*1.5)*H*.007*S.shake, dy=shift+heave;
   fgEl.style.opacity=S.fgA;
-  // 뱃머리: 꼭짓점(이미지 33% 높이)이 수평선 바로 아래에 오도록
-  const Hs=H*(mobile?1.25:1.38),Ws=Hs*2752/1536,sx=(W-Ws)/2,oy=H*.6-Hs*.335;
+  // 이미지의 45% 높이(선원 허리)를 수평선 근처에 맞춤
+  const Hs=Math.max(H*(mobile?1.15:1.04),W*1536/2752*1.02),Ws=Hs*2752/1536;
+  const sx=mobile?W*.5-Ws*.42:W-Ws, oy=H*.555-Hs*.45;
   fgStage.style.width=Ws+"px";fgStage.style.height=Hs+"px";
-  fgStage.style.transform=`translate3d(${sx}px,${oy+dy}px,0) rotate(${RM?0:Math.sin(t*.8)*.25*S.shake}deg)`;
-  // 선원
-  const sh=H*(mobile?.74:.92),sw=sh*1058/2320,cxp=W*(mobile?.62:.67),top=H*(mobile?.52:.43);
-  const sl=cxp-sw/2,breath=RM?1:1+Math.sin(t*1.1)*.004,sway=RM?0:Math.sin(t*.9)*.35*(.4+S.shake);
-  sailor.style.width=sw+"px";
-  sailor.style.transform=`translate3d(${sl}px,${top+dy}px,0) rotate(${sway}deg) scaleY(${breath})`;
-  // 밧줄: 손을 지나 위·아래로 길게
-  const hx=sl+sw*(150/1058),hy=top+dy+sh*(246/2320),k=-.388;
-  ropeL.setAttribute("x1",hx+k*(-H*1.5));ropeL.setAttribute("y1",hy-H*1.5);
-  ropeL.setAttribute("x2",hx+k*(H*1.2));ropeL.setAttribute("y2",hy+H*1.2);
-  ropeL.setAttribute("stroke-width",Math.max(2,sw*.012));
-  ropeG.setAttribute("y1",hy-H*.42);ropeG.setAttribute("y2",hy-H*.08);
-  // 랜턴
-  const lampOn=.35+.65*(1-S.sun);
-  lamp.style.opacity=lampOn*(RM?1:.9+Math.sin(t*7)*.05+Math.sin(t*13)*.04);
-  lamp.style.transform=RM?"":`rotate(${Math.sin(t*1.5+.6)*(3+10*S.storm*S.shake)}deg)`;
-  // 테두리 빛: 노을엔 왼쪽 주황, 북극성 아래선 위쪽 금빛
+  fgStage.style.transform=`translate3d(${sx}px,${oy+dy}px,0) rotate(${RM?0:Math.sin(t*.8)*.3*S.shake}deg)`;
+  // 랜턴 불빛: 밤일수록 밝게, 은은히 일렁임
+  const lampOn=.25+.75*(1-S.sun);
+  lglow.style.opacity=lampOn*(RM?1:.88+Math.sin(t*7)*.06+Math.sin(t*13)*.05);
+  lglow.style.transform=`translate(-50%,-50%) scale(${1+(1-S.sun)*.35+(RM?0:Math.sin(t*2.1)*.03)})`;
+  // 테두리 빛: 노을엔 주황, 밤엔 금빛
   const kk=(S.sun>.5?"s":"n")+Math.round(S.pol*4);
   if(kk!==rimKey){rimKey=kk;
-    const amber=`drop-shadow(-2px -1px 0 rgba(255,150,80,${(.7*S.sun).toFixed(2)}))`,gold=`drop-shadow(0 -2px 0 rgba(255,226,175,${(.25+.5*S.pol).toFixed(2)}))`;
-    sailor.style.filter=`${S.sun>.5?amber:gold} drop-shadow(0 0 16px rgba(243,211,154,${(.14*S.pol).toFixed(2)}))`;
-    fgStage.style.filter=S.sun>.5?`drop-shadow(0 -2px 0 rgba(255,150,80,${(.45*S.sun).toFixed(2)}))`:`drop-shadow(0 -1.5px 0 rgba(255,226,175,${(.12+.3*S.pol).toFixed(2)}))`;}
-  // 뱃머리 끝 화면 좌표 (물보라 시작점)
-  bow={x:sx+Ws*.5,y:oy+dy+Hs*.335,s:Hs/1536};
+    sceneImg.style.filter=S.sun>.5?`drop-shadow(-1.5px -1px 0 rgba(255,150,80,${(.6*S.sun).toFixed(2)}))`:`drop-shadow(0 -1.5px 0 rgba(255,226,175,${(.15+.4*S.pol).toFixed(2)}))`;}
+  // 뱃머리(물보라 시작점)
+  bow={x:sx+Ws*.68,y:oy+dy+Hs*.6,s:Hs/1536};
 }
 let last=performance.now(),T0=last,frames=0,acc=0,tune=0,needSize=false;
 function loop(now){
