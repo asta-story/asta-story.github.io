@@ -85,8 +85,8 @@ a{color:inherit;text-decoration:none}
 .l-low{top:auto;bottom:18vh}
 .l-high{top:15vh}
 .l-pol{top:60vh}
-@media (min-width:900px){.line{padding-left:24vw;padding-right:2vw}.hero h1{font-size:clamp(64px,10.5vw,170px)}}
-.l-mid{top:31vh}
+@media (min-width:900px){.hero h1{font-size:clamp(64px,10vw,160px)}}
+.l-mid{top:23vh}
 
 /* ===== 4막: 네 개의 별 ===== */
 #temple{position:relative;z-index:5;min-height:100lvh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 clamp(20px,4vw,56px) clamp(56px,9vh,110px)}
@@ -442,7 +442,7 @@ function placeFG(t){
   fgEl.style.opacity=S.fgA;
   // 이미지의 45% 높이(선원 허리)를 수평선 근처에 맞춤
   const Hs=Math.max(H*(mobile?1.15:1.04),W*1536/2752*1.02),Ws=Hs*2752/1536;
-  const sx=mobile?W*.5-Ws*.42:W-Ws, oy=H*.555-Hs*.45;
+  const sx=mobile?W*.5-Ws*.42:W-Ws, oy=H*(mobile?.6:.63)-Hs*.45;
   fgStage.style.width=Ws+"px";fgStage.style.height=Hs+"px";
   fgStage.style.transform=`translate3d(${sx}px,${oy+dy}px,0) rotate(${RM?0:Math.sin(t*.8)*.3*S.shake}deg)`;
   // 랜턴 불빛: 밤일수록 밝게, 은은히 일렁임
