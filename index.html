@@ -299,15 +299,15 @@ vec3 sky(vec3 rd,float refl){
   return col;
 }
 float waves(vec2 x){
-  float h=0.,a=1.,f=.2,ch=mix(1.7,3.4,uStorm),spd=mix(.8,1.5,uStorm);
-  vec2 d=vec2(.8,.6);mat2 r=mat2(.8,-.6,.6,.8);
-  for(int i=0;i<5;i++){
-    float w=nz(x*f*.45+float(i)*3.7)*1.7;
-    float s=dot(d,x)*f+T*(.9+.33*float(i))*spd+w;
-    h+=pow(1.-abs(sin(s)),ch)*a;
-    d=r*d;f*=1.9;a*=.46;
+  float h=0.,a=1.,f=.15,ch=mix(1.4,2.6,uStorm),spd=mix(.85,1.45,uStorm),ang=.35;
+  for(int i=0;i<6;i++){
+    vec2 d=vec2(sin(ang),cos(ang));
+    float w=nz(x*f*.22+float(i)*5.3)*.9;
+    float s=dot(d,x)*f+T*sqrt(f*9.8)*.55*spd+w+float(i)*1.7;
+    h+=exp((sin(s)-1.)*ch)*a;
+    f*=1.72;a*=.52;ang+=2.39;
   }
-  return h;
+  return h*.8;
 }
 void main(){
   SD=normalize(vec3(-.42,mix(-.14,.045,uSun),1.));
@@ -326,28 +326,35 @@ void main(){
     float e=.03+t*.004;
     float hx=waves(p.xz+vec2(e,0.))*A,hz=waves(p.xz+vec2(0.,e))*A;
     vec3 n=normalize(vec3(-(hx-h)/e,1.,-(hz-h)/e));
-    vec2 mq=p.xz*1.7+vec2(T*.6,T*.4);n=normalize(n+vec3(nz(mq)-.5,0.,nz(mq+9.3)-.5)*.22*(1.-smoothstep(10.,90.,t)));
+    vec2 mq=p.xz*1.7+vec2(T*.6,T*.4),mq2=p.xz*4.3-vec2(T*.9,T*.3);
+    n=normalize(n+(vec3(nz(mq)-.5,0.,nz(mq+9.3)-.5)*.3+vec3(nz(mq2)-.5,0.,nz(mq2+4.1)-.5)*.18)*(1.-smoothstep(8.,110.,t)));
     n=normalize(mix(n,vec3(0,1,0),smoothstep(30.,260.,t)));
-    float fr=.03+.97*pow(1.-max(dot(n,-rd),0.),4.);
+    float fr=.04+.96*pow(1.-max(dot(n,-rd),0.),3.2);
     vec3 rf=reflect(rd,n);rf.y=abs(rf.y);
-    vec3 body=mix(vec3(.003,.011,.022),vec3(.09,.035,.03),uSun);
+    vec3 body=mix(vec3(.002,.009,.019),vec3(.045,.02,.026),uSun);
     body+=vec3(0.,.05,.06)*clamp(h/A-.6,0.,1.)*(.25+uPol*.5+uSun);
     col=mix(body,sky(rf,1.),fr);
     col+=vec3(1.,.62,.3)*pow(max(dot(rf,SD),0.),90.)*2.4*uSun;
-    col+=vec3(1.,.9,.72)*pow(max(dot(rf,PD),0.),520.)*3.2*uPol;
+    col+=vec3(1.,.9,.72)*pow(max(dot(rf,PD),0.),520.)*3.2*uPol*smoothstep(6.,26.,t);
     col+=vec3(1.,.9,.72)*pow(max(dot(rf,PD),0.),60.)*.18*uPol;
     vec2 gc=p.xz*vec2(9.,4.5),gi=floor(gc),gf=fract(gc)-.5;float gl=step(.975,h21(gi+floor(T*5.)))*smoothstep(.3,.0,length(gf))*smoothstep(5.,16.,t);
     col+=vec3(1.,.92,.75)*gl*pow(max(dot(rf,PD),0.),18.)*1.6*uPol*(1.-smoothstep(20.,90.,t));
     col+=vec3(1.,.7,.4)*gl*pow(max(dot(rf,SD),0.),14.)*1.4*uSun*(1.-smoothstep(20.,90.,t));
-    float foam=smoothstep(.9,1.35,h/A)*smoothstep(.25,1.,uStorm)*(1.-smoothstep(40.,160.,t));
+    float foam=smoothstep(.8,1.25,h/A)*smoothstep(.42,.78,nz(p.xz*1.1+vec2(T*.25,0.)))*smoothstep(.25,1.,uStorm)*(1.-smoothstep(40.,160.,t));
     col=mix(col,vec3(.22,.27,.33)*(.25+.75*uSun+uPol*.35)+vec3(.5,.55,.7)*uFlash,foam*.75);
+    float mist=fbm(p.xz*.018+vec2(T*.03,T*.012))*smoothstep(25.,140.,t)*(1.-smoothstep(300.,700.,t));
+    col=mix(col,sky(normalize(vec3(rd.x,.02,rd.z)),1.)*1.05,mist*mix(.35,.6,uStorm));
     vec3 hd=normalize(vec3(rd.x,.0005,rd.z));
     col=mix(col,sky(hd,1.),smoothstep(60.,520.,t));
   }
   float v=smoothstep(1.25,.2,length(uv*vec2(.82,1.15)));
   col*=1.-uDark*.55;
   col*=mix(1.,v,.3+uDark*.62);
-  col=1.-exp(-col*1.55);
+  col=1.-exp(-col*1.6);
+  float lum=dot(col,vec3(.299,.587,.114));
+  col=mix(col,col*vec3(.9,1.,1.12),(1.-uSun)*.55*(1.-smoothstep(.2,.6,lum)));
+  col=mix(col,col*vec3(1.06,1.,.92),smoothstep(.35,.9,lum)*.5);
+  col=pow(col,vec3(mix(1.04,1.,uSun)));
   col+=(h21(gl_FragCoord.xy+fract(T)*61.)-.5)*.018;
   gl_FragColor=vec4(col,1.);
 }`;
@@ -381,7 +388,7 @@ function size(){
 size();let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>needSize=true,150)});
 
 /* 비·물보라 */
-const rain=Array.from({length:mobile?110:220},()=>({x:Math.random(),y:Math.random(),l:.6+Math.random()*.8,s:.7+Math.random()*.6}));
+const rain=Array.from({length:mobile?140:280},()=>{const z=Math.random();return{x:Math.random(),y:Math.random(),z,l:.5+z*1.3,s:.6+z*1.1}});
 const spray=[];
 const birds=[{x:.18,y:.24,s:1,p:0},{x:.27,y:.2,s:.75,p:1.7},{x:.34,y:.27,s:.6,p:3.1}];
 let meteor=null,nextMeteor=2,ring=0,ringT=-9;
@@ -403,11 +410,15 @@ function drawFX(t,dt){
   if(S.zoom>2.6&&!RM){const pp=polarisXY();const e=(t-ringT);if(e>3.2)ringT=t;const r=e*H*.22,a=Math.max(0,.35*(1-e/3.2));
     cx.strokeStyle=`rgba(255,232,190,${a})`;cx.lineWidth=1;cx.beginPath();cx.arc(pp.x,pp.y,r,0,6.283);cx.stroke();}
   if(S.rain>.01){
-    cx.strokeStyle=`rgba(170,190,220,${.22*S.rain})`;cx.lineWidth=1;cx.beginPath();
-    for(const r of rain){
-      r.y+=dt*1.6*r.s;r.x-=dt*.35*r.s;if(r.y>1.05){r.y=-.05;r.x=Math.random()*1.2}if(r.x<-.05)r.x+=1.1;
-      const x=r.x*W,y=r.y*H,L=34*r.l;cx.moveTo(x,y);cx.lineTo(x-L*.22,y+L);
-    }cx.stroke();
+    // 먼 비(가늘고 흐림) → 가까운 비(굵고 밝음) 3겹
+    for(let layer=0;layer<3;layer++){
+      const lo=layer/3,hi=(layer+1)/3;
+      cx.strokeStyle=`rgba(${170+layer*25},${190+layer*20},${220+layer*10},${(.1+layer*.09)*S.rain*(1+S.flash*2)})`;cx.lineWidth=.6+layer*.6;cx.beginPath();
+      for(const r of rain){if(r.z<lo||r.z>=hi)continue;
+        r.y+=dt*1.7*r.s;r.x-=dt*.4*r.s;if(r.y>1.05){r.y=-.05;r.x=Math.random()*1.2}if(r.x<-.05)r.x+=1.1;
+        const x=r.x*W,y=r.y*H,L=30*r.l;cx.moveTo(x,y);cx.lineTo(x-L*.24,y+L);
+      }cx.stroke();
+    }
   }
   if(bow&&S.fgA>.05&&!RM&&S.storm>.3&&bow.y<H){
     // 파도에 부딪힐 때마다 뱃머리 위로 물보라
@@ -440,6 +451,7 @@ function placeFG(t){
   const p0=.07, shift=H*(Math.tan(S.pitch)-Math.tan(p0))*S.zoom/1.4;
   const heave=RM?0:Math.sin(t*1.5)*H*.007*S.shake, dy=shift+heave;
   fgEl.style.opacity=S.fgA;
+  fgStage.style.filter=S.flash>.005&&!RM?`brightness(${1+S.flash*2.6}) contrast(${1+S.flash*.25})`:"";
   // 이미지의 45% 높이(선원 허리)를 수평선 근처에 맞춤
   const Hs=Math.max(H*(mobile?1.15:1.04),W*1536/2752*1.02),Ws=Hs*2752/1536;
   const sx=mobile?W*.5-Ws*.42:W-Ws, oy=H*(mobile?.6:.63)-Hs*.45;
