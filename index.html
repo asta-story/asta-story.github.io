@@ -71,8 +71,9 @@ img{display:block;max-width:100%}
 .blob{position:absolute;inset:8% 4% 4%;border-radius:48px;background:linear-gradient(160deg,#f2f4f7,#e8ebef)}
 
 /* ---------- 폰 목업 ---------- */
-.phone{position:relative;width:300px;height:620px;border-radius:48px;background:#0b0d10;padding:12px;box-shadow:0 40px 80px -30px rgba(11,13,16,.45),0 0 0 1px rgba(11,13,16,.08);flex:none}
-.screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#0f1115;color:#f2f3f5;font-size:13px}
+.phone{position:relative;width:300px;height:640px;border-radius:48px;background:#0b0d10;padding:10px;box-shadow:0 40px 80px -30px rgba(11,13,16,.45),0 0 0 1px rgba(11,13,16,.08);flex:none}
+.screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#f2f4f7}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:top}
 .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000;z-index:3}
 .sb{display:flex;justify-content:space-between;padding:14px 26px 0;font-size:12px;font-weight:600;color:#e7e9ec}
 .scr{padding:20px 18px}
@@ -93,9 +94,9 @@ img{display:block;max-width:100%}
 .float{position:absolute;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 24px 48px -20px rgba(11,13,16,.35),0 0 0 1px rgba(11,13,16,.05);display:flex;align-items:center;gap:12px;font-weight:700;color:var(--ink);z-index:4}
 .float .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--soft)}
 .float small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
-.f1{left:2%;top:22%;animation:bob 6s ease-in-out infinite}
-.f2{right:0;top:52%;animation:bob 6s ease-in-out -3s infinite}
-.f3{left:6%;bottom:9%;animation:bob 7s ease-in-out -1.5s infinite}
+.f1{left:-2%;top:56%;animation:bob 6s ease-in-out infinite}
+.f2{right:-3%;top:30%;animation:bob 6s ease-in-out -3s infinite}
+.f3{left:2%;bottom:5%;animation:bob 7s ease-in-out -1.5s infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
 /* ---------- 기능 섹션 ---------- */
@@ -150,7 +151,8 @@ img{display:block;max-width:100%}
 .tools{padding:120px 0}
 .sec-h{text-align:center;max-width:720px;margin:0 auto}
 .sec-h p{margin-top:16px;font-size:18px;color:var(--sub)}
-.tgrid{margin-top:56px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tools-row{margin-top:56px;display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:center}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .tool{background:var(--soft);border-radius:20px;padding:22px 12px 18px;text-align:center;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s}
 .tool:hover{transform:translateY(-3px);background:var(--soft2)}
 .tool .e{font-size:34px;line-height:1}
@@ -165,7 +167,10 @@ img{display:block;max-width:100%}
 .comm .box{border-radius:32px;background:var(--soft);padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .comm h2{margin-top:12px;font-size:clamp(28px,3.4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.3;color:var(--ink)}
 .comm p{margin-top:16px;color:var(--sub);font-size:17px}
-.feed{display:grid;gap:12px}
+.duo{display:flex;justify-content:center;gap:18px}
+.duo .phone{width:230px;height:490px;border-radius:38px;padding:8px}
+.duo .screen{border-radius:30px}
+.duo .phone:last-child{margin-top:48px}
 .post{background:#fff;border-radius:20px;padding:16px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px -18px rgba(11,13,16,.25)}
 .post .av{width:40px;height:40px;border-radius:50%;background:var(--soft2);display:grid;place-items:center;font-size:20px;flex:none}
 .post b{font-size:15px}
@@ -234,7 +239,8 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(48px + env(safe-area
   .hero-art{height:600px}
   .feat{padding:88px 0}.tools,.ch,.faq{padding:88px 0}
   .feat.rev .txt{order:0}
-  .tgrid{grid-template-columns:repeat(4,1fr)}
+  .tools-row{grid-template-columns:1fr;justify-items:center}
+  .tgrid{grid-template-columns:repeat(4,1fr);width:100%}
   .cgrid{grid-template-columns:1fr}
   .comm .box{padding:36px 24px}
 }
@@ -245,8 +251,10 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(48px + env(safe-area
   .hero-art{height:560px}
   .phone{transform:scale(.88);transform-origin:top center}
   .art{height:560px}
-  .f1{left:-2%;top:14%}.f2{right:-2%}.f3{left:0}
+  .f1{left:-4%;top:52%}.f2{right:-4%;top:26%}.f3{left:-2%;bottom:6%}
   .tgrid{grid-template-columns:repeat(3,1fr)}
+  .duo .phone{width:46%;height:auto;aspect-ratio:230/490}
+  .tphone{transform:none!important}
   .credit{flex-direction:column;text-align:center}
   .final .box{padding:64px 20px;border-radius:28px}
   .final .ctas .btn{width:100%}
@@ -283,25 +291,14 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(48px + env(safe-area
       </div>
       <p class="note rv d3">실제 결제 없이, 루틴만으로 모든 도구를 열 수 있어요</p>
     </div>
-    <div class="hero-art rv d2" aria-hidden="true">
+    <div class="hero-art rv d2">
       <div class="blob"></div>
       <div class="phone" style="margin-top:20px">
-        <div class="screen"><div class="notch"></div>
-          <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-          <div class="scr">
-            <h4>오늘의 루틴</h4><div class="date">12월 12일 토요일</div>
-            <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" stroke="#23272e" stroke-width="10" fill="none"/><circle id="heroRing" cx="60" cy="60" r="50" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/></svg><b>75%</b></div>
-            <div class="tabs"><span class="on">아침</span><span>저녁</span></div>
-            <div class="item done"><div class="ck"></div><span>물 한 잔 마시기</span><em>07:10</em></div>
-            <div class="item done"><div class="ck"></div><span>스트레칭 10분</span><em>07:20</em></div>
-            <div class="item done"><div class="ck"></div><span>독서 20쪽</span><em>07:45</em></div>
-            <div class="item"><div class="ck"></div><span>오늘 계획 세우기</span></div>
-          </div>
-        </div>
+        <div class="screen"><img src="img/app/home.webp" width="620" height="1342" alt="ASTA 홈 화면 — 오늘 달성률 67%, 완료 루틴 4/6, 12일 연속 기록" loading="eager" decoding="async"></div>
       </div>
       <div class="float f1"><div class="ic">🔥</div><div>12일 연속<small>꾸준함 기록 중</small></div></div>
-      <div class="float f2"><div class="ic">⏱️</div><div>25:00<small>집중 타이머</small></div></div>
-      <div class="float f3"><div class="ic">🏅</div><div>새 배지 획득<small>아침형 인간</small></div></div>
+      <div class="float f2"><div class="ic">📊</div><div>이번 주 89%<small>달성률</small></div></div>
+      <div class="float f3"><div class="ic">✅</div><div>4 / 6 완료<small>오늘의 루틴</small></div></div>
     </div>
   </div>
 </section>
@@ -310,21 +307,12 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(48px + env(safe-area
   <div class="wrap">
     <div class="txt">
       <div class="eyebrow rv">루틴 체크</div>
-      <h2 class="rv d1">아침과 저녁 루틴,<br>한 번의 탭이면 끝</h2>
-      <p class="d rv d2">해야 할 일을 탭 한 번으로 체크하고, 오늘 얼마나 해냈는지 진행률로 바로 확인해요.</p>
-      <ul class="pts rv d3"><li>아침·저녁 루틴을 나눠서 관리</li><li>오늘의 진행률을 한눈에</li><li>루틴 탭 순서를 내 마음대로</li></ul>
+      <h2 class="rv d1">하루 루틴,<br>한 번의 탭이면 끝</h2>
+      <p class="d rv d2">아침부터 밤까지 해야 할 일을 탭 한 번으로 체크하고, 오늘 얼마나 해냈는지 진행률로 바로 확인해요.</p>
+      <ul class="pts rv d3"><li>아침·오후·저녁으로 나눠서 관리</li><li>갓생 루틴 · 휴식 · 메모장 탭</li><li>지금 할 일을 바로 알려줘요</li></ul>
     </div>
-    <div class="art rv d1" aria-hidden="true">
-      <div class="phone"><div class="screen"><div class="notch"></div><div class="sb"><span>21:30</span><span>●●● ▮</span></div>
-        <div class="scr"><h4>저녁 루틴</h4><div class="date">오늘 5개 중 4개 완료</div>
-          <div class="tabs" style="margin-top:16px"><span>아침</span><span class="on">저녁</span></div>
-          <div class="item done"><div class="ck"></div><span>운동 30분</span><em>19:00</em></div>
-          <div class="item done"><div class="ck"></div><span>가계부 정리</span><em>20:10</em></div>
-          <div class="item done"><div class="ck"></div><span>내일 할 일 적기</span><em>21:00</em></div>
-          <div class="item done"><div class="ck"></div><span>디지털 디톡스 1시간</span><em>21:20</em></div>
-          <div class="item"><div class="ck"></div><span>감사 일기 쓰기</span></div>
-          <div class="item" style="justify-content:center;color:#8b95a1;background:transparent;border:1.5px dashed #2b2f37">+ 루틴 추가</div>
-        </div></div></div>
+    <div class="art rv d1">
+      <div class="phone"><div class="screen"><img src="img/app/routine.webp" width="620" height="1342" alt="ASTA 갓생 루틴 화면 — 아침·오후·저녁 루틴 체크리스트" loading="lazy" decoding="async"></div></div>
     </div>
   </div>
 </section>
@@ -334,17 +322,11 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(48px + env(safe-area
     <div class="txt">
       <div class="eyebrow rv">기록과 통계</div>
       <h2 class="rv d1">꾸준함이<br>눈에 보이도록</h2>
-      <p class="d rv d2">연속 기록과 달성 배지, 캘린더로 오늘·이번 주·이번 달의 나를 돌아봐요.</p>
-      <ul class="pts rv d3"><li>끊기지 않는 연속 기록</li><li>목표를 이룰 때마다 배지</li><li>캘린더로 보는 일·주·월 통계</li></ul>
+      <p class="d rv d2">달성률과 그래프, 연속 기록으로 오늘부터 올해까지의 나를 돌아봐요.</p>
+      <ul class="pts rv d3"><li>오늘 · 이번 주 · 이번 달 · 올해 달성률</li><li>최근 7일 · 6주 그래프</li><li>끊기지 않는 연속 기록</li></ul>
     </div>
-    <div class="art rv d1" aria-hidden="true">
-      <div class="phone"><div class="screen"><div class="notch"></div><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-        <div class="scr"><h4>나의 기록</h4><div class="date">2026년 12월</div>
-          <div class="streak"><span class="fire">🔥</span><div><b>12일 연속</b><small>최고 기록 21일</small></div></div>
-          <div class="cal"><div class="mh">12월 <span>달성률 82%</span></div><div class="g" id="calGrid"></div></div>
-          <div class="bars"><div><small>오늘</small><b>75%</b></div><div><small>이번 주</small><b>81%</b></div><div><small>이번 달</small><b>82%</b></div></div>
-          <div class="badges"><span>🌅</span><span>📚</span><span>💧</span><span>🏃</span></div>
-        </div></div></div>
+    <div class="art rv d1">
+      <div class="phone"><div class="screen"><img src="img/app/stats.webp" width="620" height="1342" alt="ASTA 달성률 통계 화면 — 오늘·이번 주·이번 달·올해 달성률과 최근 7일 그래프" loading="lazy" decoding="async"></div></div>
     </div>
   </div>
 </section>
@@ -354,18 +336,11 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(48px + env(safe-area
     <div class="txt">
       <div class="eyebrow rv">집중 타이머</div>
       <h2 class="rv d1">집중하는 시간까지<br>기록이 돼요</h2>
-      <p class="d rv d2">뽀모도로 다이얼과 스톱워치, 카운트다운으로 집중하고, 과목별 공부 시간을 자동으로 쌓아요.</p>
-      <ul class="pts rv d3"><li>뽀모도로 · 스톱워치 · 카운트다운</li><li>과목별 공부 시간 기록</li><li>오늘 집중한 시간 요약</li></ul>
+      <p class="d rv d2">뽀모도로와 스톱워치로 집중하고, 과목별 공부 시간이 자동으로 쌓여요.</p>
+      <ul class="pts rv d3"><li>뽀모도로 · 스톱워치</li><li>과목별 공부 시간 기록</li><li>오늘 · 이번 주 공부 시간 요약</li></ul>
     </div>
-    <div class="art rv d1" aria-hidden="true">
-      <div class="phone"><div class="screen"><div class="notch"></div><div class="sb"><span>14:20</span><span>●●● ▮</span></div>
-        <div class="scr"><h4>집중</h4>
-          <div class="subj"><span>국어</span><span class="on">영어</span><span>수학</span><span>코딩</span></div>
-          <div class="dial"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" stroke="#23272e" stroke-width="14" fill="none"/><circle id="timerRing" cx="110" cy="110" r="96" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="603" stroke-dashoffset="230"/></svg><div class="t"><b id="timerTxt">15:32</b><small>뽀모도로 1/4</small></div></div>
-          <div class="tmodes"><span class="on">뽀모도로</span><span>스톱워치</span><span>카운트다운</span></div>
-          <div class="tbtn"><i></i></div>
-          <div class="today">오늘 집중 <span>3시간 40분</span></div>
-        </div></div></div>
+    <div class="art rv d1">
+      <div class="phone"><div class="screen"><img src="img/app/focus.webp" width="620" height="1342" alt="ASTA 공부 화면 — 과목별 공부 시간과 뽀모도로 타이머" loading="lazy" decoding="async"></div></div>
     </div>
   </div>
 </section>
@@ -373,7 +348,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(48px + env(safe-area
 <section class="tools" id="tools">
   <div class="wrap">
     <div class="sec-h"><div class="eyebrow rv">생활 도구</div><h2 class="rv d1">하루에 필요한 도구,<br>ASTA 하나로</h2><p class="rv d2">몸과 마음, 돈과 시간까지. 기록하고 싶은 모든 것을 담았어요.</p></div>
-    <div class="tgrid" id="tgrid"></div>
+    <div class="tools-row"><div class="phone tphone rv"><div class="screen"><img src="img/app/tools.webp" width="620" height="1342" alt="ASTA 아카이브 화면 — 공부, 일기·마음, 몸무게·수분 기록, 습관 끊기 챌린지, 목표·버킷리스트, 타이머 등" loading="lazy" decoding="async"></div></div><div class="tgrid" id="tgrid"></div></div>
     <div class="credit rv"><span class="e">🪙</span><div><b>루틴을 완료하면 크레딧이 쌓여요</b><span>모은 크레딧으로 도구를 열 수 있어요. 실제 돈으로 결제하는 건 없어요.</span></div></div>
   </div>
 </section>
@@ -381,11 +356,10 @@ footer{border-top:1px solid var(--line);padding:48px 0 calc(48px + env(safe-area
 <section class="comm">
   <div class="wrap">
     <div class="box">
-      <div class="txt"><div class="eyebrow rv">커뮤니티</div><h2 class="rv d1">혼자가 아니라서<br>더 오래 가요</h2><p class="rv d2">오늘의 기록을 나누고, 서로의 꾸준함에 힘을 보태요.</p></div>
-      <div class="feed rv d1" aria-hidden="true">
-        <div class="post"><div class="av">🌱</div><div><b>새벽 기상 30일 달성!</b><small>아침 루틴 · 방금 전</small></div><span class="lk">♥ 24</span></div>
-        <div class="post"><div class="av">📖</div><div><b>이번 달 책 3권 완독</b><small>독서 기록 · 12분 전</small></div><span class="lk">♥ 18</span></div>
-        <div class="post"><div class="av">💪</div><div><b>운동 연속 기록 14일째</b><small>운동 · 1시간 전</small></div><span class="lk">♥ 31</span></div>
+      <div class="txt"><div class="eyebrow rv">다크 모드</div><h2 class="rv d1">밤에도 눈이 편하게,<br>라이트 · 다크 모드</h2><p class="rv d2">하루를 마무리하는 밤에는 어둡게. 내가 편한 화면으로 골라 쓰세요. 같은 계정이면 PC와 휴대폰에서 기록이 똑같이 보여요.</p></div>
+      <div class="duo rv d1">
+        <div class="phone sm"><div class="screen"><img src="img/app/home.webp" width="620" height="1342" alt="ASTA 홈 화면 라이트 모드" loading="lazy" decoding="async"></div></div>
+        <div class="phone sm"><div class="screen"><img src="img/app/home-dark.webp" width="620" height="1342" alt="ASTA 홈 화면 다크 모드" loading="lazy" decoding="async"></div></div>
       </div>
     </div>
   </div>
@@ -472,8 +446,6 @@ const legal = document.getElementById("legal");
 [["privacy","개인정보 처리방침"],["terms","이용약관"],["contact","문의하기"]].forEach(([k,t])=>{const u=CONFIG.legal[k];if(!u)return;const a=document.createElement("a");a.href=u;a.textContent=t;if(k==="privacy")a.style.fontWeight="700";legal.appendChild(a);});
 document.getElementById("yr").textContent = new Date().getFullYear();
 
-const lv=[3,3,2,3,3,1,0,3,3,3,2,3,3,2,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
-document.getElementById("calGrid").innerHTML = lv.map(v=>`<i class="${v?'l'+v:''}"></i>`).join("");
 
 const hdr=document.getElementById("hdr");
 addEventListener("scroll",()=>hdr.classList.toggle("scrolled",scrollY>8),{passive:true});
@@ -482,11 +454,6 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15,rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll(".rv").forEach(el=>RM?el.classList.add("in"):io.observe(el));
 
-const ring=document.getElementById("heroRing");
-setTimeout(()=>{ring.style.transition=RM?"none":"stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)";ring.style.strokeDashoffset=314*(1-.75);},400);
-
-if(!RM){let s=15*60+32;const tt=document.getElementById("timerTxt"),tr=document.getElementById("timerRing");
-  setInterval(()=>{s=s>0?s-1:25*60;tt.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");tr.style.strokeDashoffset=603*(1-s/(25*60));},1000);}
 </script>
 </body>
 </html>
