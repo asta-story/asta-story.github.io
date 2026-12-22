@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페이지를 찾을 수 없어요 | ASTA</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/img/logo/app.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--ink:#0b0d10;--text:#191f28;--sub:#4e5968;--mute:#8b95a1;--line:#e5e8eb;--soft:#f6f7f9;--soft2:#eef0f3;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans JP",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--text);background:#fff;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.hdr{height:64px;display:flex;align-items:center;padding:0 clamp(18px,4vw,40px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--ink)}
+.brand img{width:32px;height:32px;border-radius:9px}
+main{flex:1;display:grid;place-items:center;padding:64px 20px}
+.box{text-align:center;max-width:520px}
+.code{font-size:clamp(88px,18vw,150px);font-weight:900;letter-spacing:-.06em;line-height:1;color:var(--ink)}
+.code span{display:inline-block;color:var(--soft2);-webkit-text-stroke:2px var(--ink)}
+h1{margin-top:20px;font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.lead{margin-top:10px;font-size:17px;color:var(--sub)}
+.other{margin-top:18px;font-size:14px;color:var(--mute);line-height:1.8}
+.ctas{margin-top:32px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-light{background:var(--soft2);color:var(--text)}
+footer{padding:24px;text-align:center;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="hdr"><a class="brand" href="/"><img src="/img/logo/app.webp" width="32" height="32" alt="">ASTA</a></header>
+<main>
+  <div class="box">
+    <p class="code" aria-hidden="true">4<span>0</span>4</p>
+    <h1>페이지를 찾을 수 없어요</h1>
+    <p class="lead">주소가 바뀌었거나 없는 페이지예요. 홈에서 다시 시작해 볼까요?</p>
+    <p class="other"><span lang="en">Page not found.</span> · <span lang="ja">ページが見つかりません。</span></p>
+    <div class="ctas">
+      <a class="btn btn-dark" href="/">홈으로 가기</a>
+      <a class="btn btn-light" href="/en/" lang="en" hreflang="en">English</a>
+      <a class="btn btn-light" href="/ja/" lang="ja" hreflang="ja">日本語</a>
+    </div>
+  </div>
+</main>
+<footer>© 2026 ASTA</footer>
+</body>
+</html>
