@@ -505,6 +505,36 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
 .collab-cta b{display:block;font-size:18px;color:var(--ink)}
 .collab-cta span{display:block;margin-top:2px;font-size:15px;color:var(--sub)}
 @media (max-width:640px){.collab-cta{flex-direction:column;align-items:stretch;text-align:center;padding:22px 18px}.collab-cta .btn{width:100%}}
+
+/* ---------- 2026-12-24 보완: 줄바꿈 · 3D 도구 아이콘 · 휴대폰 ---------- */
+h1,h2,h3{text-wrap:balance}
+p,li,dd,.a,.mi span{text-wrap:pretty}
+html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.go){word-break:keep-all}
+.nb{display:inline!important;margin:0!important;font-size:inherit!important;color:inherit!important;text-wrap:nowrap!important}
+@supports (word-break:auto-phrase){html[lang="ja"] :is(p,li,dd,.a,.mi span,.cr span,summary,.vid b){word-break:auto-phrase}}
+.tool .e{height:84px;display:grid;place-items:center;font-size:44px}
+.tool .e img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(11,13,16,.14));transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.tool:hover .e img{transform:translateY(-4px)}
+.comm{padding:0 0 120px}.comm .txt .btn{margin-top:28px}
+.promo-img{width:min(100%,400px);height:auto;border-radius:28px;justify-self:center}
+/* 떠 있는 카드가 앱 화면을 가리지 않게 휴대폰 바깥으로 */
+.hero-art .f1{left:0;top:auto;bottom:34px}.hero-art .f2{right:0;top:18px}
+.bx .bp{padding-top:52px}
+@media (max-width:640px){
+  .tool{padding:14px 6px 14px}
+  .tool .e{height:60px;font-size:34px}.tool .e img{width:60px;height:60px}
+  .tool b{margin-top:8px;font-size:14px;line-height:1.35}
+  html[lang="ja"] .tool b{font-size:13px}
+  html[lang="ja"] .sec-h h2{font-size:27px}
+  .ft nav a{min-height:44px;display:inline-flex;align-items:center}
+  .sns a{width:44px;height:44px}
+  .comm .txt .btn{width:100%}
+  .mini{grid-template-columns:minmax(0,1fr)}.mi{padding:16px;min-width:0}.mi .pp{width:58px}.tphone{width:222px;border-radius:15%/7%;padding:7px}.tphone .screen{border-radius:12%/5.6%}
+}
+@media (max-width:400px){.ic-row{flex-direction:column;gap:8px;margin-bottom:12px}.ic-row .ic-t{margin-bottom:0}}
+@media (max-width:400px){html[lang="ja"] .ccard .go svg{display:none}}
+@media (max-width:360px){.mi{gap:12px}.mi b{font-size:15.5px}html[lang="ja"] .ccard b{font-size:15px!important}html[lang="ja"] .ccard .go{font-size:13px}html[lang="ja"] .ccard .go svg{display:none}.ccard{padding:16px 14px!important}.ccard p{font-size:12.5px!important}.hdr .wrap{padding:0 12px;gap:4px}.hdr .brand{gap:6px;font-size:16px}.hdr .nav .btn{font-size:13px;padding:0 10px;margin-left:0}.hdr .nav a.l.keep,.hdr .lang-m summary{padding:8px 5px;font-size:13px}.tool b{font-size:12.5px}html[lang="ja"] .tool b{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){.tool,.tool:hover,.tool .e img,.tool:hover .e img{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -515,7 +545,8 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
     <a class="brand" href="#top" aria-label="ASTA 홈"><img src="img/logo/app.webp" width="32" height="32" alt="">ASTA</a>
     <nav class="nav" aria-label="주요 메뉴">
       <a class="l" href="#features">기능</a>
-      <a class="l keep" href="brand.html">브랜드</a>
+      <a class="l br" href="brand.html">브랜드</a>
+      <a class="l keep" href="collab.html">협업·광고</a>
       <a class="l" href="#channels">채널</a>
       <details class="lang-m"><summary aria-label="언어 선택"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>KO</span></summary><div class="lm"><a href="./" lang="ko" hreflang="ko" aria-current="true">한국어</a><a href="en/" lang="en" hreflang="en">English</a><a href="ja/" lang="ja" hreflang="ja">日本語</a></div></details>
       <a class="btn btn-dark btn-sm" data-app href="#" target="_blank" rel="noopener">앱 다운로드</a>
@@ -538,11 +569,11 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
     </div>
     <div class="hero-art rv d2">
       <div class="trio">
-        <div class="phone side l"><div class="screen"><img src="img/app/brain-night.webp" width="620" height="1342" alt="ASTA 브레인스토밍 화면 — 밤하늘 테마로 생각을 가지처럼 이어 적은 모습" loading="eager" decoding="async"></div></div>
-        <div class="phone mid"><div class="screen"><img src="img/app/home-v2-1222.webp" width="620" height="1342" alt="ASTA 홈 화면 — 오늘 달성률과 아침 루틴 체크리스트" loading="eager" decoding="async"></div></div>
-        <div class="phone side r"><div class="screen"><img src="img/app/run-1222.webp" width="620" height="1342" alt="ASTA 운동 도구의 러닝 탭 화면" loading="eager" decoding="async"></div></div>
+        <div class="phone side l"><div class="screen"><img src="img/app/brain-1224.webp" width="780" height="1688" alt="ASTA 브레인스토밍 화면 — 밤하늘 테마로 생각을 가지처럼 이어 적은 모습" loading="eager" decoding="async"></div></div>
+        <div class="phone mid"><div class="screen"><img src="img/app/home-1224.webp" width="780" height="1688" alt="ASTA 홈 화면 — 오늘 달성률과 아침 루틴 체크리스트" loading="eager" decoding="async"></div></div>
+        <div class="phone side r"><div class="screen"><img src="img/app/run-1224.webp" width="780" height="1688" alt="ASTA 운동 도구의 러닝 탭 화면" loading="eager" decoding="async"></div></div>
       </div>
-      <div class="float f1" aria-hidden="true"><div class="ic"><img src="img/app/star-gold.webp" width="30" height="30" alt="" style="width:74%;height:auto"></div><div>13일 연속<small>꾸준함 기록 중</small></div></div>
+      <div class="float f1" aria-hidden="true"><div class="ic"><img src="img/app/star-gold.webp" width="30" height="30" alt="" style="width:74%;height:auto"></div><div>12일 연속<small>꾸준함 기록 중</small></div></div>
       <div class="float f2" aria-hidden="true"><div class="ic">✅</div><div>6 / 6 완료<small>오늘의 루틴</small></div></div>
       <p class="ex">화면 속 숫자는 예시예요</p>
     </div>
@@ -554,21 +585,21 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
     <div class="sec-h"><div class="eyebrow rv">📱 핵심 기능</div><h2 class="rv d1">체크하고, 쌓고,<br>집중하는 하루</h2></div>
     <div class="f3grid">
       <article class="f3c rv">
-        <div class="phone"><div class="screen"><img src="img/app/routine-1222.webp" width="620" height="1342" alt="ASTA 갓생 루틴 화면 — 아침·오후·저녁 루틴 체크리스트" loading="lazy" decoding="async"></div></div>
+        <div class="phone"><div class="screen"><img src="img/app/routine-1224.webp" width="780" height="1688" alt="ASTA 갓생 루틴 화면 — 아침·저녁 루틴 체크리스트" loading="lazy" decoding="async"></div></div>
         <div class="eyebrow">✅ 루틴 체크</div>
         <h3>하루 루틴, 한 번의 탭이면 끝</h3>
         <p>아침부터 밤까지 해야 할 일을 탭 한 번으로 체크하고, 오늘 얼마나 해냈는지 진행률로 바로 확인해요.</p>
         <ul><li>아침·오후·저녁으로 나눠서 관리</li><li>갓생 루틴 · 휴식 · 메모장 탭</li><li>지금 할 일을 바로 알려줘요</li></ul>
       </article>
       <article class="f3c rv d1">
-        <div class="phone"><div class="screen"><img src="img/app/stats-1222.webp" width="620" height="1342" alt="ASTA 달성률 통계 화면 — 이번 주 달성률과 요일별 그래프, 연속 기록" loading="lazy" decoding="async"></div></div>
+        <div class="phone"><div class="screen"><img src="img/app/stats-1224.webp" width="780" height="1688" alt="ASTA 달성률 통계 화면 — 이번 주 달성률과 요일별 그래프, 연속 기록" loading="lazy" decoding="async"></div></div>
         <div class="eyebrow">📊 기록과 통계</div>
         <h3>꾸준함이 눈에 보이도록</h3>
         <p>달성률과 그래프, 연속 기록으로 오늘부터 올해까지의 나를 돌아봐요.</p>
         <ul><li>오늘 · 이번 주 · 이번 달 · 올해 달성률</li><li>이번 주 · 최근 6주 그래프</li><li>끊기지 않는 연속 기록</li></ul>
       </article>
       <article class="f3c rv d2">
-        <div class="phone"><div class="screen"><img src="img/app/focus-1222.webp" width="620" height="1342" alt="ASTA 공부 화면 — 과목별 공부 시간과 뽀모도로 타이머" loading="lazy" decoding="async"></div></div>
+        <div class="phone"><div class="screen"><img src="img/app/focus-1224.webp" width="780" height="1688" alt="ASTA 집중 타이머 화면 — 뽀모도로 25분 타이머" loading="lazy" decoding="async"></div></div>
         <div class="eyebrow">⏱️ 집중 타이머</div>
         <h3>집중하는 시간까지 기록이 돼요</h3>
         <p>뽀모도로와 스톱워치로 집중하고, 과목별 공부 시간이 자동으로 쌓여요.</p>
@@ -583,26 +614,22 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
     <div class="sec-h"><div class="eyebrow rv">✨ 새 기능</div><h2 class="rv d1">요즘 ASTA에<br>새로 생긴 것들</h2></div>
     <div class="bento">
       <div class="bx wide rv">
-        <div class="bt"><div class="tag">🧭 나에게 맞는 루틴 찾기</div><h3>질문 7개로<br>나에게 맞는 루틴을</h3><p>질문 7개에 답하면 나에게 맞는 루틴을 추천해요.</p></div>
-        <div class="bp"><span class="pill" aria-hidden="true">🌅 아침형? 🌙 밤형?</span><div class="phone pp"><div class="screen"><img src="img/app/quiz-q-1222.webp" width="620" height="1342" alt="나에게 맞는 루틴 찾기 질문 화면 — 머리가 가장 맑은 때는? 아침 또는 밤" loading="lazy" decoding="async"></div></div><div class="phone pp"><div class="screen"><img src="img/app/quiz-r-1222.webp" width="620" height="1342" alt="나에게 맞는 루틴 찾기 결과 화면 — 나의 루틴 유형과 핵심 루틴" loading="lazy" decoding="async"></div></div></div>
-      </div>
-      <div class="bx rv">
-        <div class="bt"><div class="tag">💡 브레인스토밍</div><h3>떠오른 생각을<br>가지처럼 이어 적어요</h3><p>밤하늘, 칠판, 포스트잇 같은 테마도 있어요.</p></div>
-        <div class="bp"><span class="pill" aria-hidden="true">🌌 밤하늘 · 🧑‍🏫 칠판 · 📝 포스트잇</span><div class="phone pp"><div class="screen"><img src="img/app/brain-note.webp" width="620" height="1342" alt="브레인스토밍 포스트잇 테마 화면" loading="lazy" decoding="async"></div></div></div>
-      </div>
-      <div class="bx rv d1">
-        <div class="bt"><div class="tag">🏃 러닝 기록</div><h3>거리와 시간만<br>적으면 돼요</h3><p>1km 페이스를 계산하고, 이번 주 목표까지 보여 줘요.</p></div>
-        <div class="bp"><span class="pill" aria-hidden="true">⏱️ 1km 페이스 계산</span><div class="phone pp"><div class="screen"><img src="img/app/run-1222.webp" width="620" height="1342" alt="운동 도구의 러닝 탭 — 이번 주 달린 거리, 1km 페이스, 지난 기록" loading="lazy" decoding="async"></div></div></div>
+        <div class="bt"><div class="tag">🧭 나에게 맞는 루틴 찾기</div><h3>질문 12개로<br>나에게 맞는 루틴을</h3><p>질문 12개에 답하면 나에게 맞는 루틴을 추천해요.</p></div>
+        <div class="bp"><span class="pill" aria-hidden="true">🎒 요즘 어떻게 지내나요?</span><div class="phone pp"><div class="screen"><img src="img/app/quiz-q-1224.webp" width="780" height="1688" alt="나에게 맞는 루틴 찾기 질문 화면 — 요즘 어떻게 지내고 있나요? 학생, 직장인 등 보기 6개" loading="lazy" decoding="async"></div></div><div class="phone pp"><div class="screen"><img src="img/app/quiz-r-1224.webp" width="780" height="1688" alt="나에게 맞는 루틴 찾기 결과 화면 — 나의 루틴 유형과 아침·계획·성장 성향" loading="lazy" decoding="async"></div></div></div>
       </div>
       <div class="bx wide rev rv">
+        <div class="bt"><div class="tag">👥 모임</div><h3>같은 목표를 가진<br>사람들과 함께</h3><p>챌린지를 같이 하고, 오늘 해낸 일을 인증해요.</p></div>
+        <div class="bp"><span class="pill" aria-hidden="true">🏁 이번 주 루틴 100개</span><div class="phone pp"><div class="screen"><img src="img/app/group-1224.webp" width="780" height="1688" alt="ASTA 모임방 화면 — 공동 챌린지 진행률과 멤버 인증" loading="lazy" decoding="async"></div></div></div>
+      </div>
+      <div class="bx wide rv">
         <div class="bt"><div class="tag">🏦 자산 관리</div><h3>예·적금, 대출, 비상금을<br>한곳에</h3><p>한곳에 적어 두고, 저축 목표까지 남은 금액을 봐요.</p></div>
-        <div class="bp"><span class="pill" aria-hidden="true">🎯 저축 목표까지 남은 금액</span><div class="phone pp"><div class="screen"><img src="img/app/asset.webp" width="620" height="1342" alt="자산 관리 화면 — 순자산, 기간별 금융자산, 저축 목표 달성률" loading="lazy" decoding="async"></div></div></div>
+        <div class="bp"><span class="pill" aria-hidden="true">🎯 저축 목표까지 남은 금액</span><div class="phone pp"><div class="screen"><img src="img/app/asset-1224.webp" width="780" height="1688" alt="자산 관리 화면 — 순자산, 기간별 금융자산, 저축 목표 달성률" loading="lazy" decoding="async"></div></div></div>
       </div>
     </div>
     <div class="mini">
-      <div class="mi rv"><div class="phone pp"><div class="screen"><img src="img/app/campus-1222.webp" width="620" height="1342" alt="대학생 도우미 화면 — 학점, 출결, 과제·시험 탭" loading="lazy" decoding="async"></div></div><div><b>🎓 대학생 도우미</b><span>학점, 출결, 과제·시험을 챙겨요. "새 도구 실험실" 안에 있어요.</span></div></div>
-      <div class="mi rv d1"><div class="phone pp"><div class="screen"><img src="img/app/folder-1222.webp" width="620" height="1342" alt="아카이브의 퇴근하고 폴더 화면" loading="lazy" decoding="async"></div></div><div><b>📁 나만의 폴더</b><span>자주 쓰는 도구만 "퇴근하고", "주말"처럼 모아 둬요.</span></div></div>
-      <div class="mi rv d2"><div class="phone pp"><div class="screen"><img src="img/app/share-1222.webp" width="620" height="1342" alt="오늘 기록 공유하기 화면 — 오늘 해낸 루틴 카드" loading="lazy" decoding="async"></div></div><div><b>📤 기록 공유 카드</b><span>오늘 해낸 루틴을 카드로 만들어 공유해요.</span></div></div>
+      <div class="mi rv"><div class="phone pp"><div class="screen"><img src="img/app/campus-1224.webp" width="780" height="1688" alt="대학생 도우미 화면 — 학점, 출결, 과제·시험 탭" loading="lazy" decoding="async"></div></div><div><b>🎓 대학생 도우미</b><span>학점, 출결, 과제·시험을 챙겨요. "새 도구 실험실" 안에 있어요.</span></div></div>
+      <div class="mi rv d1"><div class="phone pp"><div class="screen"><img src="img/app/folder-1224.webp" width="780" height="1688" alt="아카이브의 퇴근하고 폴더 화면" loading="lazy" decoding="async"></div></div><div><b>📁 나만의 폴더</b><span>자주 쓰는 도구만 "퇴근하고", "주말"처럼 모아 둬요.</span></div></div>
+      <div class="mi rv d2"><div class="phone pp"><div class="screen"><img src="img/app/share-1224.webp" width="780" height="1688" alt="오늘 기록 공유하기 화면 — 오늘 해낸 루틴 카드" loading="lazy" decoding="async"></div></div><div><b>📤 기록 공유 카드</b><span>오늘 해낸 루틴을 카드로 만들어 공유해요.</span></div></div>
     </div>
   </div>
 </section>
@@ -610,19 +637,16 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
 <section class="tools" id="tools">
   <div class="wrap">
     <div class="sec-h"><div class="eyebrow rv">🧰 생활 도구</div><h2 class="rv d1">하루에 필요한 도구,<br>ASTA 하나로</h2><p class="rv d2">몸과 마음, 돈과 시간까지. 기록하고 싶은 도구를 골라 써요.</p></div>
-    <div class="tools-row"><div class="phone tphone rv"><div class="screen"><img src="img/app/archive-1222.webp" width="620" height="1342" alt="ASTA 아카이브 화면 — 몸무게·수분 기록, 운동·스트레칭, 미라클 모닝·수면, 목표·버킷리스트, 나쁜 습관 끊기, 인생 설계, 공부 기록, 집중 타이머" loading="lazy" decoding="async"></div></div><div class="tgrid" id="tgrid"></div></div>
+    <div class="tools-row"><div class="phone tphone rv"><div class="screen"><img src="img/app/archive-1224.webp" width="780" height="1688" alt="ASTA 아카이브 화면 — 운동·스트레칭, 독서 기록, 가계부, 일기·마음, 자산 관리, 브레인스토밍, 인생 설계, 집중 타이머" loading="lazy" decoding="async"></div></div><div class="tgrid" id="tgrid"></div></div>
     <figure class="show rv"><video class="av" autoplay muted loop playsinline preload="metadata" poster="img/app/all-in-one-ko-poster.webp" width="800" height="450" aria-label="ASTA 화면 12개가 함께 움직이는 그림 — 루틴 체크, 연속 달성, 집중 타이머, 캘린더, 가계부, 자산 관리, 공부, 독서, 운동, 식단, 디지털 디톡스, 달성률 통계"><source src="img/app/all-in-one-ko.mp4" type="video/mp4"></video><figcaption>루틴부터 가계부까지, 한 앱에. 화면 속 기록은 예시예요.</figcaption><div class="cr"><span class="e">🪙</span><div><b>루틴을 완료하면 크레딧이 쌓여요</b><span>일부 도구는 모은 크레딧으로 열려요. 실제 돈으로 결제하는 건 없어요.</span></div></div></figure>
   </div>
 </section>
 
-<section class="comm">
+<section class="comm" id="collab">
   <div class="wrap">
     <div class="box">
-      <div class="txt"><div class="eyebrow rv">🌙 다크 모드</div><h2 class="rv d1">밤에도 눈이 편하게,<br>라이트 · 다크 모드</h2><p class="rv d2">하루를 마무리하는 밤에는 어둡게. 내가 편한 화면으로 골라 쓰세요.</p></div>
-      <div class="duo rv d1">
-        <div class="phone sm"><div class="screen"><img src="img/app/home-1222.webp" width="620" height="1342" alt="ASTA 홈 화면 라이트 모드" loading="lazy" decoding="async"></div></div>
-        <div class="phone sm"><div class="screen"><img src="img/app/home-dark-1222.webp" width="620" height="1342" alt="ASTA 홈 화면 다크 모드" loading="lazy" decoding="async"></div></div>
-      </div>
+      <div class="txt"><div class="eyebrow rv">🤝 협업 및 광고</div><h2 class="rv d1">브랜드를 ASTA<br>앱 안에 담아 드려요</h2><p class="rv d2">캐릭터, 상점과 커뮤니티 광고, 가구와 배경, 칭호까지. 매일 쓰는 앱 안에서 브랜드를 만나게 해요.</p><a class="btn btn-dark rv d2" href="collab.html">협업 및 광고 보기</a></div>
+      <img class="promo-img rv d1" src="img/app/room-square-1224.webp" width="716" height="716" alt="앱 속 내 방 — 소파, 조명, 빈백, 찻상을 놓은 카페 방 예시" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -637,7 +661,6 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
       <p class="rv d1">한국어가 아닌 언어로 올리는 채널이에요.</p>
     </div>
     <div class="cgrid fx" id="cgrid2"></div>
-    <div class="collab-cta rv"><div><b>브랜드 협업을 찾고 계신가요?</b><span>ASTA 채널과 함께할 협찬·광고 제안을 받아요.</span></div><a class="btn btn-dark" href="collab.html">협업 제안하기</a></div>
   </div>
 </section>
 
@@ -650,9 +673,9 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
       <details><summary>돈을 내야 하나요?</summary><div class="a">앱은 Google Play에서 무료로 받을 수 있어요. 일부 도구는 루틴을 완료해 모은 크레딧으로 열려요. 실제 돈으로 결제하는 기능은 없어요.</div></details>
       <details><summary>크레딧은 어떻게 모으나요?</summary><div class="a">매일 루틴을 체크하고 완료하면 크레딧이 쌓여요. 모은 크레딧으로 잠겨 있는 도구를 열 수 있어요.</div></details>
       <details><summary>어떤 기기에서 쓸 수 있나요?</summary><div class="a">Android 앱으로 쓸 수 있어요. 아이폰 앱은 아직 없어요.</div></details>
-      <details><summary>어떤 언어로 쓸 수 있나요?</summary><div class="a">한국어, 영어, 일본어를 지원해요.</div></details>
+      <details><summary>어떤 언어로 쓸 수 있나요?</summary><div class="a">한국어, 영어, 일본어, 스페인어, 포르투갈어, 인도네시아어를 지원해요.</div></details>
       <details><summary>계정과 기록을 삭제하고 싶어요</summary><div class="a">앱 설정 화면에서 "계정 탈퇴하기"를 누르면 삭제를 요청할 수 있어요. 30일 동안은 다시 로그인해 계정을 되살릴 수 있고, 그 뒤에는 기록과 사진이 모두 지워져요. 앱에 로그인할 수 없다면 가입한 이메일로 <a href="mailto:buildup74.official@gmail.com?subject=%5BASTA%5D%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">buildup74.official@gmail.com</a>에 요청해 주세요. 자세한 내용은 <a href="privacy.html">개인정보 처리방침</a>에 있어요.</div></details>
-      <details><summary>문의나 제휴는 어디로 하나요?</summary><div class="a">인스타그램 DM 또는 <a href="mailto:buildup74.official@gmail.com?subject=%5BASTA%5D%20%EB%AC%B8%EC%9D%98">buildup74.official@gmail.com</a>으로 연락해 주세요.</div></details>
+      <details><summary>문의나 제휴는 어디로 하나요?</summary><div class="a">협업과 광고 제안은 <a href="collab.html">협업 및 광고</a> 페이지에서 보내 주세요. 그 밖의 문의는 인스타그램 DM 또는 <a href="mailto:buildup74.official@gmail.com?subject=%5BASTA%5D%20%EB%AC%B8%EC%9D%98">buildup74.official@gmail.com</a>으로 연락해 주세요.</div></details>
     </div>
   </div>
 </section>
@@ -715,10 +738,31 @@ CONFIG.links.googleplay = CONFIG.links.appPlay;
 const appURL = CONFIG.links.appPlay;
 document.querySelectorAll("[data-app]").forEach(a => a.href = appURL);
 
-/* 도구 목록 — 앱 이름 기준. 맨 아래 5개는 예전 목록에만 있던 것(남길지 확인 중) */
-const TOOLS = [["🧭","나에게 맞는 루틴 찾기"],["🏃","운동·스트레칭"],["📚","독서 기록"],["💰","가계부"],["📔","일기·마음"],["🏦","자산 관리"],["💡","브레인스토밍"],["🗺️","인생 설계"],["⚖️","몸무게·수분 기록"],["🌅","미라클 모닝·수면"],["🎯","목표·버킷리스트"],["🚫","나쁜 습관 끊기"],["✏️","공부 기록"],["⏱️","집중 타이머"],["🧩","두뇌 운동"],["💼","업무 정리"],
-  ["🥗","식단"],["💬","명언"],["📵","디지털 디톡스"],["📈","주식 매매일지"],["🎲","뽑기·추첨"]];
-const _tg=document.getElementById("tgrid"); if(_tg) _tg.innerHTML = TOOLS.map(([e,n],i)=>`<div class="tool rv ${["","d1","d2","d3"][i%4]}"><div class="e" aria-hidden="true">${e}</div><b>${n}</b></div>`).join("");
+/* 도구 목록: [이모지, 이름, 3D 아이콘 파일 이름(img/tools/)] — 아이콘이 없거나 못 불러오면 이모지가 보여요 */
+const TOOLS = [
+  ["🏃","운동·스트레칭","workout"],
+  ["📚","독서 기록","reading"],
+  ["💰","가계부","ledger"],
+  ["📔","일기·마음","journal"],
+  ["🏦","자산 관리","assets"],
+  ["💡","브레인스토밍","brainstorm"],
+  ["🗺️","인생 설계","life"],
+  ["⚖️","몸무게·수분 기록","weight"],
+  ["🌅","미라클 모닝·수면","miracle"],
+  ["🎯","목표·버킷리스트","goals"],
+  ["🚫","나쁜 습관 끊기","nosmoke"],
+  ["✏️","공부 기록","study"],
+  ["⏱️","집중 타이머","timer"],
+  ["🧩","두뇌 운동","brain"],
+  ["💼","업무 정리","work"],
+  ["📈","주식 매매일지","stock"],
+  ["🎲","뽑기·추첨","roulette"],
+  ["🧭","나에게 맞는 루틴 찾기"],
+  ["🥗","식단"],
+  ["💬","명언"],
+  ["📵","디지털 디톡스"]
+];
+const _tg=document.getElementById("tgrid"); if(_tg) _tg.innerHTML = TOOLS.map(([e,n,k],i)=>`<div class="tool rv ${["","d1","d2","d3"][i%4]}"><div class="e" aria-hidden="true">${k?`<img src="img/tools/${k}.webp" width="512" height="512" alt="" loading="lazy" decoding="async" data-e="${e}" onerror="this.replaceWith(this.dataset.e)">`:e}</div><b>${n}</b></div>`).join("");
 
 /* 사이트별 ASTA 전용 로고 (img/logo/) — Google Play는 앱 아이콘 */
 const LOGO = {googleplay:"app",youtube:"youtube",instagram:"instagram",blog:"blog",tiktok:"tiktok",threads:"threads",x:"x",reddit:"reddit",producthunt:"producthunt"};
@@ -752,7 +796,7 @@ vids.addEventListener("click", e => {
 }
 
 const legal = document.getElementById("legal");
-[["faq","자주 묻는 질문"],["brand","브랜드 이야기"],["collab","협업 제안"],["privacy","개인정보 처리방침"],["terms","이용약관"],["contact","문의하기"]].forEach(([k,t])=>{const u=CONFIG.legal[k];if(!u)return;const a=document.createElement("a");a.href=u;a.textContent=t;if(k==="privacy")a.style.fontWeight="700";legal.appendChild(a);});
+[["faq","자주 묻는 질문"],["brand","브랜드 이야기"],["collab","협업 및 광고"],["privacy","개인정보 처리방침"],["terms","이용약관"],["contact","문의하기"]].forEach(([k,t])=>{const u=CONFIG.legal[k];if(!u)return;const a=document.createElement("a");a.href=u;a.textContent=t;if(k==="privacy")a.style.fontWeight="700";legal.appendChild(a);});
 document.getElementById("yr").textContent = new Date().getFullYear();
 
 const hdr=document.getElementById("hdr");

@@ -457,6 +457,39 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
   .final .ctas .btn{width:100%}
   .feat h2,.sec-h h2{font-size:30px}
 }
+
+/* ---------- 2026-12-24 보완: 줄바꿈 · 3D 도구 아이콘 · 휴대폰 ---------- */
+h1,h2,h3{text-wrap:balance}
+p,li,dd,.a,.mi span{text-wrap:pretty}
+html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.go){word-break:keep-all}
+.nb{display:inline!important;margin:0!important;font-size:inherit!important;color:inherit!important;text-wrap:nowrap!important}
+@supports (word-break:auto-phrase){html[lang="ja"] :is(p,li,dd,.a,.mi span,.cr span,summary,.vid b){word-break:auto-phrase}}
+.tool .e{height:84px;display:grid;place-items:center;font-size:44px}
+.tool .e img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(11,13,16,.14));transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.tool:hover .e img{transform:translateY(-4px)}
+.comm{padding:0 0 120px}.comm .txt .btn{margin-top:28px}
+.promo-img{width:min(100%,400px);height:auto;border-radius:28px;justify-self:center}
+/* 떠 있는 카드가 앱 화면을 가리지 않게 휴대폰 바깥으로 */
+.hero-art .f1{left:0;top:auto;bottom:34px}.hero-art .f2{right:0;top:18px}
+.bx .bp{padding-top:52px}
+@media (max-width:640px){
+  .tool{padding:14px 6px 14px}
+  .tool .e{height:60px;font-size:34px}.tool .e img{width:60px;height:60px}
+  .tool b{margin-top:8px;font-size:14px;line-height:1.35}
+  html[lang="ja"] .tool b{font-size:13px}
+  html[lang="ja"] .sec-h h2{font-size:27px}
+  .ft nav a{min-height:44px;display:inline-flex;align-items:center}
+  .sns a{width:44px;height:44px}
+  .comm .txt .btn{width:100%}
+  .mini{grid-template-columns:minmax(0,1fr)}.mi{padding:16px;min-width:0}.mi .pp{width:58px}.tphone{width:222px;border-radius:15%/7%;padding:7px}.tphone .screen{border-radius:12%/5.6%}
+}
+@media (max-width:400px){.ic-row{flex-direction:column;gap:8px;margin-bottom:12px}.ic-row .ic-t{margin-bottom:0}}
+@media (max-width:400px){html[lang="ja"] .ccard .go svg{display:none}}
+@media (max-width:360px){.mi{gap:12px}.mi b{font-size:15.5px}html[lang="ja"] .ccard b{font-size:15px!important}html[lang="ja"] .ccard .go{font-size:13px}html[lang="ja"] .ccard .go svg{display:none}.ccard{padding:16px 14px!important}.ccard p{font-size:12.5px!important}.hdr .wrap{padding:0 12px;gap:4px}.hdr .brand{gap:6px;font-size:16px}.hdr .nav .btn{font-size:13px;padding:0 10px;margin-left:0}.hdr .nav a.l.keep,.hdr .lang-m summary{padding:8px 5px;font-size:13px}.tool b{font-size:12.5px}html[lang="ja"] .tool b{font-size:11.5px}}
+@media (prefers-reduced-motion:reduce){.tool,.tool:hover,.tool .e img,.tool:hover .e img{transition:none;transform:none}}
+.gp{display:inline-flex;align-items:center;border-radius:14px}
+.final .gp img{display:block;width:auto;height:62px;margin:-6px -8px;box-shadow:none;border-radius:0}
+@media (max-width:640px){.final .gp img{height:56px}}
 </style>
 </head>
 <body>
@@ -528,7 +561,7 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
     <div class="box">
       <img src="../img/logo/app.webp" width="72" height="72" alt="">
       <h2 class="rv">Ready to start again today?</h2>
-      <p class="rv d1">So that this time you don't let yourself down, ASTA is here with you.</p>
+      <p class="rv d1">This time, don't let yourself down. ASTA is with you.</p>
       <div class="ctas rv d2">
         <a class="gp" data-app href="#" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a>
         <a class="btn btn-light" href="./">See ASTA features</a>
