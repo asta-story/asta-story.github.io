@@ -530,7 +530,7 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
       <h2 class="rv">오늘, 다시 시작해 볼까요?</h2>
       <p class="rv d1">이번만큼은 나 자신을 실망시키지 않도록, ASTA가 함께할게요.</p>
       <div class="ctas rv d2">
-        <a class="btn btn-dark" data-app href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg>Google Play에서 받기</a>
+        <a class="gp" data-app href="#" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ko_badge_web_generic.png" width="646" height="250" alt="Google Play에서 다운로드"></a>
         <a class="btn btn-light" href="./">ASTA 기능 보러 가기</a>
       </div>
     </div>
@@ -572,6 +572,7 @@ const CONFIG = {
     privacy: "privacy.html",
     terms: "terms.html",
     brand: "brand.html",
+    collab: "collab.html",
     faq: "./#faq",
     contact: "mailto:buildup74.official@gmail.com?subject=" + encodeURIComponent("[ASTA] 문의")
   }
@@ -617,7 +618,7 @@ vids.addEventListener("click", e => {
 }
 
 const legal = document.getElementById("legal");
-[["faq","자주 묻는 질문"],["brand","브랜드 이야기"],["privacy","개인정보 처리방침"],["terms","이용약관"],["contact","문의하기"]].forEach(([k,t])=>{const u=CONFIG.legal[k];if(!u)return;const a=document.createElement("a");a.href=u;a.textContent=t;if(k==="privacy")a.style.fontWeight="700";legal.appendChild(a);});
+[["faq","자주 묻는 질문"],["brand","브랜드 이야기"],["collab","협업 제안"],["privacy","개인정보 처리방침"],["terms","이용약관"],["contact","문의하기"]].forEach(([k,t])=>{const u=CONFIG.legal[k];if(!u)return;const a=document.createElement("a");a.href=u;a.textContent=t;if(k==="privacy")a.style.fontWeight="700";legal.appendChild(a);});
 document.getElementById("yr").textContent = new Date().getFullYear();
 
 const hdr=document.getElementById("hdr");

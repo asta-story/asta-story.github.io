@@ -424,6 +424,48 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
 .lsug button{border:0;background:transparent;color:#b0b8c1;font-size:20px;line-height:1;width:32px;height:32px;border-radius:50%;cursor:pointer}
 .lsug button:hover{background:rgba(255,255,255,.12);color:#fff}
 @media (max-width:640px){.lang-m summary span{display:none}.lang-m summary{padding:8px}.lsug{left:12px;right:12px;bottom:12px;transform:none;max-width:none;border-radius:18px;font-size:13px}.lsug span{flex:1}.hdr .wrap{gap:10px}.nav{gap:0}.nav .btn{margin-left:4px;padding-left:14px;padding-right:14px}}
+
+/* ---------- 고퀄리티 보완 (2026-12-23) ---------- */
+.hero{min-height:calc(100svh - 64px);display:flex;align-items:center;padding:40px 0 56px}
+.hero .wrap{width:100%;grid-template-columns:1fr 1fr}
+.trio{max-width:640px}
+.f1{left:0;top:60%}.f2{right:0;top:22%}
+.gp{display:inline-flex;align-items:center;border-radius:14px;transition:transform .2s}
+.gp:hover{transform:translateY(-2px)}
+.gp img{display:block;height:62px;width:auto;margin:-6px -8px}
+.feat3{padding:120px 0;background:var(--soft)}
+.f3grid{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.f3c{background:#fff;border-radius:28px;padding:36px 28px 32px;display:flex;flex-direction:column;box-shadow:0 0 0 1px rgba(11,13,16,.04)}
+.f3c .phone{width:min(240px,78%);margin:0 auto 32px;border-radius:15%/7%;padding:3.2%}
+.f3c .phone .screen{border-radius:12%/5.6%}
+.f3c .eyebrow{font-size:15px}
+.f3c h3{margin-top:8px;font-size:clamp(21px,1.9vw,25px);line-height:1.35;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.f3c p{margin-top:10px;font-size:15.5px;color:var(--sub);line-height:1.65}
+.f3c ul{margin-top:16px;list-style:none;display:grid;gap:8px}
+.f3c li{position:relative;padding-left:24px;font-size:14.5px;color:var(--text)}
+.f3c li::before{content:"";position:absolute;left:0;top:.35em;width:15px;height:15px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.tgrid{display:flex!important;flex-wrap:wrap;justify-content:center}
+.tgrid .tool{flex:0 0 calc(33.333% - 8px)}
+.show{margin:56px auto 0;max-width:820px;background:var(--ink);border-radius:28px;padding:14px 14px 22px;color:#fff}
+.show video,.show .poster{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#0f1430}
+.show figcaption{margin:14px 10px 0;font-size:13px;color:#8b95a1;text-align:center}
+.show .cr{display:flex;align-items:center;gap:14px;margin:16px 10px 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.show .cr .e{font-size:26px}
+.show .cr b{display:block;font-size:16px}
+.show .cr span{font-size:14px;color:#b0b8c1}
+@media (max-width:980px){
+  .hero{min-height:0;padding:32px 0 56px}
+  .hero .wrap{grid-template-columns:1fr}
+  .f3grid{grid-template-columns:1fr;max-width:460px;margin-left:auto;margin-right:auto}
+  .feat3{padding:88px 0}
+  .f3c .phone{width:min(190px,56%);margin-bottom:24px}
+  .f3c{padding:28px 22px 26px}
+}
+@media (max-width:640px){
+  .hero-art .float{display:none}
+  .tgrid .tool{flex-basis:calc(33.333% - 8px)}
+  .gp img{height:56px}
+}
 /* ---------- 등장 애니메이션 ---------- */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -482,13 +524,12 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
       <h1 class="rv d1 slogan"><span>今度こそ、</span><span>自分を</span><span>がっかりさせない。</span></h1>
       <p class="lead rv d2">目標、ルーティン、記録、達成をひとつにつなげます。つまずいても大丈夫。今日の小さな実践から、もう一度始めましょう。</p>
       <div class="ctas rv d3">
-        <a class="btn btn-dark" data-app href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg>Google Playで入手</a>
+        <a class="gp" data-app href="#" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" width="646" height="250" alt="Google Play で手に入れよう"></a>
         <a class="btn btn-light" href="#features">機能を見る</a>
       </div>
       <p class="note rv d3">一部のツールは、ルーティンで貯めたクレジットで開放されます。実際のお金で支払う機能はありません。</p>
     </div>
     <div class="hero-art rv d2">
-      <div class="blob"></div>
       <div class="trio">
         <div class="phone side l"><div class="screen"><img src="../img/app/brain-night.webp" width="620" height="1342" alt="ASTAのブレインストーミング画面 — 夜空テーマでアイデアを枝のようにつなげた様子" loading="eager" decoding="async"></div></div>
         <div class="phone mid"><div class="screen"><img src="../img/app/home-v2-1222.webp" width="620" height="1342" alt="ASTAのホーム画面 — 今日の達成率と朝のルーティンのチェックリスト" loading="eager" decoding="async"></div></div>
@@ -496,53 +537,36 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
       </div>
       <div class="float f1" aria-hidden="true"><div class="ic"><img src="../img/app/star-gold.webp" width="30" height="30" alt="" style="width:74%;height:auto"></div><div>13日連続<small>継続中</small></div></div>
       <div class="float f2" aria-hidden="true"><div class="ic">✅</div><div>6 / 6 完了<small>今日のルーティン</small></div></div>
-      <div class="float f3" aria-hidden="true"><div class="ic">💡</div><div>考えを整理<small>ブレインストーミング</small></div></div>
       <p class="ex">画面内の数字は例です。画面は韓国語版です。</p>
     </div>
   </div>
 </section>
 
-<section class="feat alt" id="features">
+<section class="feat3" id="features">
   <div class="wrap">
-    <div class="txt">
-      <div class="eyebrow rv">✅ ルーティンチェック</div>
-      <h2 class="rv d1">毎日のルーティン、<br>ワンタップで完了</h2>
-      <p class="d rv d2">朝から夜までのやることをワンタップでチェックし、今日どれだけできたかを進捗率ですぐに確認できます。</p>
-      <ul class="pts rv d3"><li>朝・昼・夜に分けて管理</li><li>ルーティン・休憩・メモ帳のタブ</li><li>今やることをすぐに教えてくれる</li></ul>
-    </div>
-    <div class="art rv d1">
-      <div class="float fa" aria-hidden="true"><div class="ic">☀️</div><div>朝のルーティン<small>2 / 2 完了</small></div></div>
-      <div class="phone"><div class="screen"><img src="../img/app/routine-1222.webp" width="620" height="1342" alt="ASTAのルーティン画面 — 朝・昼・夜のチェックリスト" loading="lazy" decoding="async"></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="feat rev">
-  <div class="wrap">
-    <div class="txt">
-      <div class="eyebrow rv">📊 記録と統計</div>
-      <h2 class="rv d1">続ける力が<br>目に見えるように</h2>
-      <p class="d rv d2">達成率やグラフ、連続記録で、今日から今年までの自分を振り返れます。</p>
-      <ul class="pts rv d3"><li>今日・今週・今月・今年の達成率</li><li>今週・直近6週間のグラフ</li><li>途切れない連続記録</li></ul>
-    </div>
-    <div class="art rv d1">
-      <div class="float fb" aria-hidden="true"><div class="ic">📈</div><div>今週<small>グラフでひと目で</small></div></div>
-      <div class="phone"><div class="screen"><img src="../img/app/stats-1222.webp" width="620" height="1342" alt="ASTAの達成率統計画面 — 今週の達成率と曜日別グラフ、連続記録" loading="lazy" decoding="async"></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="feat alt">
-  <div class="wrap">
-    <div class="txt">
-      <div class="eyebrow rv">⏱️ 集中タイマー</div>
-      <h2 class="rv d1">集中した時間まで<br>記録されます</h2>
-      <p class="d rv d2">ポモドーロとストップウォッチで集中し、科目ごとの勉強時間が自動で記録されます。</p>
-      <ul class="pts rv d3"><li>ポモドーロ・ストップウォッチ</li><li>科目別の勉強時間の記録</li><li>今日・今週の勉強時間のまとめ</li></ul>
-    </div>
-    <div class="art rv d1">
-      <div class="float fa" aria-hidden="true"><div class="ic">🍅</div><div>ポモドーロ<small>25分集中</small></div></div>
-      <div class="phone"><div class="screen"><img src="../img/app/focus-1222.webp" width="620" height="1342" alt="ASTAの勉強画面 — 科目別の勉強時間とポモドーロタイマー" loading="lazy" decoding="async"></div></div>
+    <div class="sec-h"><div class="eyebrow rv">📱 主な機能</div><h2 class="rv d1">チェックして、積み重ねて、<br>集中する毎日</h2></div>
+    <div class="f3grid">
+      <article class="f3c rv">
+        <div class="phone"><div class="screen"><img src="../img/app/routine-1222.webp" width="620" height="1342" alt="ASTAのルーティン画面 — 朝・昼・夜のチェックリスト" loading="lazy" decoding="async"></div></div>
+        <div class="eyebrow">✅ ルーティンチェック</div>
+        <h3>毎日のルーティン、 ワンタップで完了</h3>
+        <p>朝から夜までのやることをワンタップでチェックし、今日どれだけできたかを進捗率ですぐに確認できます。</p>
+        <ul><li>朝・昼・夜に分けて管理</li><li>ルーティン・休憩・メモ帳のタブ</li><li>今やることをすぐに教えてくれる</li></ul>
+      </article>
+      <article class="f3c rv d1">
+        <div class="phone"><div class="screen"><img src="../img/app/stats-1222.webp" width="620" height="1342" alt="ASTAの達成率統計画面 — 今週の達成率と曜日別グラフ、連続記録" loading="lazy" decoding="async"></div></div>
+        <div class="eyebrow">📊 記録と統計</div>
+        <h3>続ける力が 目に見えるように</h3>
+        <p>達成率やグラフ、連続記録で、今日から今年までの自分を振り返れます。</p>
+        <ul><li>今日・今週・今月・今年の達成率</li><li>今週・直近6週間のグラフ</li><li>途切れない連続記録</li></ul>
+      </article>
+      <article class="f3c rv d2">
+        <div class="phone"><div class="screen"><img src="../img/app/focus-1222.webp" width="620" height="1342" alt="ASTAの勉強画面 — 科目別の勉強時間とポモドーロタイマー" loading="lazy" decoding="async"></div></div>
+        <div class="eyebrow">⏱️ 集中タイマー</div>
+        <h3>集中した時間まで 記録されます</h3>
+        <p>ポモドーロとストップウォッチで集中し、科目ごとの勉強時間が自動で記録されます。</p>
+        <ul><li>ポモドーロ・ストップウォッチ</li><li>科目別の勉強時間の記録</li><li>今日・今週の勉強時間のまとめ</li></ul>
+      </article>
     </div>
   </div>
 </section>
@@ -580,7 +604,7 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
   <div class="wrap">
     <div class="sec-h"><div class="eyebrow rv">🧰 生活ツール</div><h2 class="rv d1">毎日に必要なツールを、<br>ASTAひとつで</h2><p class="rv d2">体と心、お金と時間まで。記録したいツールを選んで使えます。</p></div>
     <div class="tools-row"><div class="phone tphone rv"><div class="screen"><img src="../img/app/archive-1222.webp" width="620" height="1342" alt="ASTAのアーカイブ画面 — 体重・水分記録、運動・ストレッチ、ミラクルモーニング・睡眠、目標・バケットリスト、悪い習慣をやめる、人生設計、勉強記録、集中タイマー" loading="lazy" decoding="async"></div></div><div class="tgrid" id="tgrid"></div></div>
-    <div class="credit rv"><span class="e">🪙</span><div><b>ルーティンを完了するとクレジットが貯まります</b><span>一部のツールは、貯めたクレジットで開放されます。実際のお金で支払う機能はありません。</span></div></div>
+    <div class="show rv" style="padding-top:6px"><div class="cr" style="border-top:0"><span class="e">🪙</span><div><b>ルーティンを完了するとクレジットが貯まります</b><span>一部のツールは、貯めたクレジットで開放されます。実際のお金で支払う機能はありません。</span></div></div></div>
   </div>
 </section>
 
@@ -632,7 +656,7 @@ html[lang="ja"] body{word-break:normal;line-break:strict;overflow-wrap:break-wor
       <h2 class="rv">今日、もう一度始めてみませんか？</h2>
       <p class="rv d1">今度こそ自分をがっかりさせないように、ASTAがそばにいます。</p>
       <div class="ctas rv d2">
-        <a class="btn btn-dark" data-app href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg>Google Playで入手</a>
+        <a class="gp" data-app href="#" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" width="646" height="250" alt="Google Play で手に入れよう"></a>
         <a class="btn btn-light" href="brand.html">ブランドストーリーを見る</a>
       </div>
     </div>
@@ -741,6 +765,9 @@ addEventListener("scroll",()=>hdr.classList.toggle("scrolled",scrollY>8),{passiv
   document.body.appendChild(bar);
 })();
 
+
+/* 동작 줄이기: 영상 자동재생 멈추고 재생 버튼 보이기 */
+document.querySelectorAll("video.av").forEach(v=>{ if(matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); v.controls=true; } });
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.15,rootMargin:"0px 0px -6% 0px"});
 document.querySelectorAll(".rv").forEach(el=>RM?el.classList.add("in"):io.observe(el));
