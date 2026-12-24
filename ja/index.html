@@ -528,6 +528,23 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
 @media (max-width:400px){html[lang="ja"] .ccard .go svg{display:none}}
 @media (max-width:360px){.mi{gap:12px}.mi b{font-size:15.5px}html[lang="ja"] .ccard b{font-size:15px!important}html[lang="ja"] .ccard .go{font-size:13px}html[lang="ja"] .ccard .go svg{display:none}.ccard{padding:16px 14px!important}.ccard p{font-size:12.5px!important}.hdr .wrap{padding:0 12px;gap:4px}.hdr .brand{gap:6px;font-size:16px}.hdr .nav .btn{font-size:13px;padding:0 10px;margin-left:0}.hdr .nav a.l.keep,.hdr .lang-m summary{padding:8px 5px;font-size:13px}.tool b{font-size:12.5px}html[lang="ja"] .tool b{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.tool,.tool:hover,.tool .e img,.tool:hover .e img{transition:none;transform:none}}
+/* ---------- 2026-12-24 마스코트 루미 ---------- */
+@keyframes lumi{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.lumi{display:block;height:auto;animation:lumi 7s ease-in-out infinite;pointer-events:none}
+.trio .lumi{position:absolute;left:3%;top:0;width:21%;z-index:3}
+.lumi-sec{padding:0 0 120px}
+.lumi-duo{display:flex;justify-content:center;gap:clamp(14px,5vw,64px);margin-top:44px}
+.lumi-duo figure{width:min(250px,46%);min-width:0;margin:0}
+.lumi-duo .phone{width:100%;border-radius:15%/7%;padding:3.2%}
+.lumi-duo .phone .screen{border-radius:12%/5.6%}
+.lumi-duo figcaption{margin-top:18px;text-align:center;font-size:17px;font-weight:600;line-height:1.5;color:var(--text);text-wrap:balance}
+.lumi-sec .ex{margin-top:20px;text-align:center}
+.faq-h{display:inline-flex;align-items:center;gap:12px}
+.faq-h .lumi{width:60px;flex:none}
+.final img.lumi{width:112px;height:auto;border-radius:0;box-shadow:none;margin:34px auto -28px}
+@media (max-width:980px){.lumi-sec{padding:0 0 88px}}
+@media (max-width:640px){.lumi-duo{margin-top:32px}.lumi-duo figcaption{margin-top:14px;font-size:15px}.faq-h .lumi{width:48px}.final img.lumi{width:96px;margin:28px auto -20px}}
+@media (prefers-reduced-motion:reduce){.lumi{animation:none}}
 </style>
 </head>
 <body>
@@ -561,6 +578,7 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
     </div>
     <div class="hero-art rv d2">
       <div class="trio">
+        <img class="lumi" src="../img/lumi/lumi-cheer.webp" width="720" height="720" alt="" loading="eager" decoding="async">
         <div class="phone side l"><div class="screen"><img src="../img/app/brain-1224.webp" width="780" height="1688" alt="ASTAのブレインストーミング画面 — 夜空テーマでアイデアを枝のようにつなげた様子" loading="eager" decoding="async"></div></div>
         <div class="phone mid"><div class="screen"><img src="../img/app/home-1224.webp" width="780" height="1688" alt="ASTAのホーム画面 — 今日の達成率と朝のルーティンのチェックリスト" loading="eager" decoding="async"></div></div>
         <div class="phone side r"><div class="screen"><img src="../img/app/run-1224.webp" width="780" height="1688" alt="ASTAの運動ツールのランニングタブ画面" loading="eager" decoding="async"></div></div>
@@ -598,6 +616,17 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
         <ul><li>ポモドーロ・ストップウォッチ</li><li>科目別の勉強時間の記録</li><li><span class="nb">今日</span>・今週の勉強時間のまとめ</li></ul>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="lumi-sec" id="lumi">
+  <div class="wrap">
+    <div class="sec-h"><div class="eyebrow rv">ルミ</div><h2 class="rv d1">今日をやり終えると、<br>ルミが迎えてくれます</h2><p class="rv d2">ルーティンを終えるとルミが現れて、何日続いたかを教えてくれます。</p></div>
+    <div class="lumi-duo">
+      <figure class="rv"><div class="phone"><div class="screen"><img src="../img/app/app-streak-gold-1223.webp" width="780" height="1688" alt="ASTAの連続記録画面。ルミと7日連続、星が金色になりました" loading="lazy" decoding="async"></div></div><figcaption><span class="nb">7日続けると、</span><span class="nb">星が金色に</span><span class="nb">変わります</span></figcaption></figure>
+      <figure class="rv d1"><div class="phone"><div class="screen"><img src="../img/app/app-streak-shield-1223.webp" width="780" height="1688" alt="ASTAの連続記録画面。ルミと12日連続、昨日は保護券が守ってくれました" loading="lazy" decoding="async"></div></div><figcaption><span class="nb">保護券があれば、</span><span class="nb">休んだ日も</span><span class="nb">記録が続きます</span></figcaption></figure>
+    </div>
+    <p class="ex">画面内の数字は例です。画面は韓国語版です。</p>
   </div>
 </section>
 
@@ -651,7 +680,7 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
 
 <section class="faq" id="faq">
   <div class="wrap">
-    <div class="sec-h"><div class="eyebrow rv">💬 サポート</div><h2 class="rv d1">よくある質問</h2></div>
+    <div class="sec-h"><div class="eyebrow rv">💬 サポート</div><h2 class="rv d1 faq-h"><img class="lumi" src="../img/lumi/lumi-base.webp" width="720" height="720" alt="" loading="lazy" decoding="async"><span>よくある質問</span></h2></div>
     <div class="qa rv d1">
       <details><summary>お金はかかりますか？</summary><div class="a">アプリはGoogle Playで無料でダウンロードできます。一部のツールは、ルーティンを完了して貯めたクレジットで使えるようになります。実際のお金で支払う機能はありません。</div></details>
       <details><summary>クレジットはどう貯めますか？</summary><div class="a">毎日ルーティンをチェックして完了するとクレジットが貯まります。貯めたクレジットでロックされたツールが使えるようになります。</div></details>
@@ -673,6 +702,7 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
         <a class="gp" data-app href="#" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ja_badge_web_generic.png" width="646" height="250" alt="Google Play で手に入れよう"></a>
         <a class="btn btn-light" href="brand.html">ブランドストーリーを見る</a>
       </div>
+      <img class="lumi" src="../img/lumi/lumi-happy.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
     </div>
   </div>
 </section>

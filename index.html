@@ -535,6 +535,23 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
 @media (max-width:400px){html[lang="ja"] .ccard .go svg{display:none}}
 @media (max-width:360px){.mi{gap:12px}.mi b{font-size:15.5px}html[lang="ja"] .ccard b{font-size:15px!important}html[lang="ja"] .ccard .go{font-size:13px}html[lang="ja"] .ccard .go svg{display:none}.ccard{padding:16px 14px!important}.ccard p{font-size:12.5px!important}.hdr .wrap{padding:0 12px;gap:4px}.hdr .brand{gap:6px;font-size:16px}.hdr .nav .btn{font-size:13px;padding:0 10px;margin-left:0}.hdr .nav a.l.keep,.hdr .lang-m summary{padding:8px 5px;font-size:13px}.tool b{font-size:12.5px}html[lang="ja"] .tool b{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.tool,.tool:hover,.tool .e img,.tool:hover .e img{transition:none;transform:none}}
+/* ---------- 2026-12-24 마스코트 루미 ---------- */
+@keyframes lumi{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.lumi{display:block;height:auto;animation:lumi 7s ease-in-out infinite;pointer-events:none}
+.trio .lumi{position:absolute;left:3%;top:0;width:21%;z-index:3}
+.lumi-sec{padding:0 0 120px}
+.lumi-duo{display:flex;justify-content:center;gap:clamp(14px,5vw,64px);margin-top:44px}
+.lumi-duo figure{width:min(250px,46%);min-width:0;margin:0}
+.lumi-duo .phone{width:100%;border-radius:15%/7%;padding:3.2%}
+.lumi-duo .phone .screen{border-radius:12%/5.6%}
+.lumi-duo figcaption{margin-top:18px;text-align:center;font-size:17px;font-weight:600;line-height:1.5;color:var(--text);text-wrap:balance}
+.lumi-sec .ex{margin-top:20px;text-align:center}
+.faq-h{display:inline-flex;align-items:center;gap:12px}
+.faq-h .lumi{width:60px;flex:none}
+.final img.lumi{width:112px;height:auto;border-radius:0;box-shadow:none;margin:34px auto -28px}
+@media (max-width:980px){.lumi-sec{padding:0 0 88px}}
+@media (max-width:640px){.lumi-duo{margin-top:32px}.lumi-duo figcaption{margin-top:14px;font-size:15px}.faq-h .lumi{width:48px}.final img.lumi{width:96px;margin:28px auto -20px}}
+@media (prefers-reduced-motion:reduce){.lumi{animation:none}}
 </style>
 </head>
 <body>
@@ -569,6 +586,7 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
     </div>
     <div class="hero-art rv d2">
       <div class="trio">
+        <img class="lumi" src="img/lumi/lumi-cheer.webp" width="720" height="720" alt="" loading="eager" decoding="async">
         <div class="phone side l"><div class="screen"><img src="img/app/brain-1224.webp" width="780" height="1688" alt="ASTA 브레인스토밍 화면 — 밤하늘 테마로 생각을 가지처럼 이어 적은 모습" loading="eager" decoding="async"></div></div>
         <div class="phone mid"><div class="screen"><img src="img/app/home-1224.webp" width="780" height="1688" alt="ASTA 홈 화면 — 오늘 달성률과 아침 루틴 체크리스트" loading="eager" decoding="async"></div></div>
         <div class="phone side r"><div class="screen"><img src="img/app/run-1224.webp" width="780" height="1688" alt="ASTA 운동 도구의 러닝 탭 화면" loading="eager" decoding="async"></div></div>
@@ -606,6 +624,17 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
         <ul><li>뽀모도로 · 스톱워치</li><li>과목별 공부 시간 기록</li><li>오늘 · 이번 주 공부 시간 요약</li></ul>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="lumi-sec" id="lumi">
+  <div class="wrap">
+    <div class="sec-h"><div class="eyebrow rv">루미</div><h2 class="rv d1">오늘을 끝내면<br>루미가 반겨 줘요</h2><p class="rv d2">루틴을 마치면 루미가 나와서 며칠째 이어 왔는지 알려 줘요.</p></div>
+    <div class="lumi-duo">
+      <figure class="rv"><div class="phone"><div class="screen"><img src="img/app/app-streak-gold-1223.webp" width="780" height="1688" alt="ASTA 연속 기록 화면 — 루미와 함께 7일 연속, 별이 금빛이 됐어요" loading="lazy" decoding="async"></div></div><figcaption>7일을 이으면 별이 금빛으로 바뀌어요</figcaption></figure>
+      <figure class="rv d1"><div class="phone"><div class="screen"><img src="img/app/app-streak-shield-1223.webp" width="780" height="1688" alt="ASTA 연속 기록 화면 — 루미와 함께 12일 연속, 어제는 보호권이 지켜 줬어요" loading="lazy" decoding="async"></div></div><figcaption>보호권이 있으면 빠진 날도 기록이 이어져요</figcaption></figure>
+    </div>
+    <p class="ex">화면 속 숫자는 예시예요</p>
   </div>
 </section>
 
@@ -668,7 +697,7 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
 
 <section class="faq" id="faq">
   <div class="wrap">
-    <div class="sec-h"><div class="eyebrow rv">💬 고객지원</div><h2 class="rv d1">자주 묻는 질문</h2></div>
+    <div class="sec-h"><div class="eyebrow rv">💬 고객지원</div><h2 class="rv d1 faq-h"><img class="lumi" src="img/lumi/lumi-base.webp" width="720" height="720" alt="" loading="lazy" decoding="async"><span>자주 묻는 질문</span></h2></div>
     <div class="qa rv d1">
       <details><summary>돈을 내야 하나요?</summary><div class="a">앱은 Google Play에서 무료로 받을 수 있어요. 일부 도구는 루틴을 완료해 모은 크레딧으로 열려요. 실제 돈으로 결제하는 기능은 없어요.</div></details>
       <details><summary>크레딧은 어떻게 모으나요?</summary><div class="a">매일 루틴을 체크하고 완료하면 크레딧이 쌓여요. 모은 크레딧으로 잠겨 있는 도구를 열 수 있어요.</div></details>
@@ -690,6 +719,7 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
         <a class="gp" data-app href="#" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/ko_badge_web_generic.png" width="646" height="250" alt="Google Play에서 다운로드"></a>
         <a class="btn btn-light" href="brand.html">브랜드 이야기 보기</a>
       </div>
+      <img class="lumi" src="img/lumi/lumi-happy.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
