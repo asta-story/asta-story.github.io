@@ -490,6 +490,14 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
 .gp{display:inline-flex;align-items:center;border-radius:14px}
 .final .gp img{display:block;width:auto;height:62px;margin:-6px -8px;box-shadow:none;border-radius:0}
 @media (max-width:640px){.final .gp img{height:56px}}
+/* 대표의 말 */
+.letter{padding:120px 0;background:var(--soft)}
+.letter .in{max-width:640px;margin:0 auto}
+.letter .in h2{margin-top:12px;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.3;word-break:keep-all}
+.letter .in p{margin-top:32px;font-size:19px;line-height:1.95;color:var(--ink);word-break:keep-all}
+.letter .in .by{margin-top:44px;font-size:16px;font-weight:700;color:var(--sub)}
+.letter .in p{text-wrap:pretty}
+@media (max-width:640px){.letter{padding:80px 0}.letter .in p{margin-top:26px;font-size:17px;line-height:1.9}}
 </style>
 </head>
 <body>
@@ -527,6 +535,20 @@ html[lang="ja"] :is(h1,h2,h3,.tag,.eyebrow,.tool b,.mi b,.pill,.chip,.ccard b,.g
       <div class="rv"><dt>Possibility</dt><dd>Believe in the you that you haven't met yet</dd></div>
     </dl>
   </div>
+</section>
+
+<section class="letter" id="letter" aria-labelledby="letter-h">
+  <div class="wrap"><div class="in">
+    <div class="eyebrow rv">A note from our founder</div>
+    <h2 class="rv d1" id="letter-h">To someone I&rsquo;ve never met</h2>
+    <p class="rv">There are people who aren&rsquo;t happy right now.<br>People who smile their way through the day,<br>then feel their heart grow heavy<br>when they lie down in a dark room.<br>People who, when someone asks if they&rsquo;re okay,<br>say &ldquo;I&rsquo;m fine&rdquo; before anything else.</p>
+    <p class="rv">I wanted to help them stop staying down in that low place,<br>and live happily, a life that is truly their own.<br>That is why I made LUCIRON.</p>
+    <p class="rv">Routines are hard to keep when they&rsquo;re too big.<br>So they can be very small.<br>Drinking a glass of water, making your bed&nbsp;&mdash;<br>isn&rsquo;t each of those a small step you took to live through today?</p>
+    <p class="rv">Some days, even that small step will feel too hard.<br>On those days, it&rsquo;s okay to sit down where you are and rest a while.<br>It&rsquo;s okay to cry, or to do nothing at all.<br>The steps you&rsquo;ve taken so far won&rsquo;t disappear.</p>
+    <p class="rv">One step becomes ten, ten become ten thousand,<br>and one day, when you look up,<br>you&rsquo;ll find you&rsquo;ve arrived.</p>
+    <p class="rv">We haven&rsquo;t met yet,<br>but I truly hope you get there.<br>I&rsquo;ll walk with you, all the way.</p>
+    <p class="by rv">From the Founder of LUCIRON</p>
+  </div></div>
 </section>
 
 <section class="steps" id="steps" aria-labelledby="steps-h">
